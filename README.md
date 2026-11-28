@@ -31,11 +31,17 @@ The exam period started 09.11.2026 and ends 14.12.2026 (5 weeks full-time). Stud
 ## Prerequisities
 
 - Code editor
-- Node.js (requires Node ^22.12 || ^24 || >=26). This project is developed with Node v26.13.1. Check your version by running:
+- Node.js v24 or 26. Node 22 works from 22.22.1. Node 25 is not supported. This project is developed with Node v26.13.1. Check your version by running:
+
 ```bash
 node -v
-``` 
+```
 
+Install dependencies (npm packages). This also sets up Husky pre-commit hooks for Git:
+
+```bash
+npm install
+```
 
 ## Running the project
 
@@ -50,6 +56,7 @@ To run this project yourself, you will need an API-key from the Noroff API v2.0.
 2. Register an account. This will not create a real Noroff school account, but an account that can only interact with the v2.0 API endpoints. Make sure you don't use any real information or passwords when registering an account. The email can be anything, as long as it ends with '@stud.noroff.no'. I like to just mash random keys when creating new accounts.
 
 Example of registration data:
+
 - Username: dwafafa
 - Email: dwafafa@stud.noroff.no
 - Password: 12345678
@@ -62,66 +69,75 @@ Example of registration data:
 
 2. Paste your newly generated API-key behind the variable: VITE_NOROFF_API_KEY=Paste-Your-API-Key-Here
 
-3. If Vite is already running you will need to restart the server before the API_Key can be read. Close the terminal running the Vite server and open a new terminal. You can also press CTRL + C. Then run this command to start the server again: 
+3. If Vite is already running you will need to restart the server before the API_Key can be read. Close the terminal running the Vite server and open a new terminal. You can also press CTRL + C. Then run this command to start the server again:
+
 ```bash
 npm run dev
-``` 
+```
 
 ## Scripts
 
 Available scripts can be found and edited in package.json "scripts" block
 
 Start Vite and dev server. This will open a dev server on a local port. Open the link it prints in the terminal to view the site in the browser when developing. Changes are displayed automatically on save:
+
 ```bash
 npm run dev
 ```
 
 Run typecheck, bundle and compile files for production to dist/ folder:
+
 ```bash
 npm run build
 ```
 
 Serve production build from dist/ folder at http://localhost:4173/sp2/ (make sure you run npm run build first):
+
 ```bash
 npm run preview
-``` 
+```
 
 Run typecheck on all project files:
+
 ```bash
 npm run typecheck
-``` 
+```
 
 Run linting on all project files:
+
 ```bash
 npm run lint
-``` 
+```
 
 Run Prettier formatting on all project files:
+
 ```bash
 npm run format
-``` 
+```
 
 Run unit tests with Vitest:
+
 ```bash
 npm run test:unit
-``` 
+```
 
 Install browsers for e2e tests:
+
 ```bash
 npx playwright install
 ```
 
 Run end to end tests with Playwright in Chromium, Firefox and Webkit (requires browsers to be installed with npx playwright install):
+
 ```bash
 npm run test:e2e
-``` 
+```
 
+Set up Husky pre-commit hooks (If you ran npm install this has already been set up):
 
-
-
-
-
-
+```bash
+npm run prepare
+```
 
 ## Assignment brief
 
@@ -267,14 +283,14 @@ The brief includes videos that show the steps needed to complete the assessment:
 
 The Semester Project 2 will be graded "A to F":
 
-| Grade | Meaning |
-|---|---|
-| F | 0-39: Failed the course and have to do a Resit. |
-| E | 40-49 |
-| D | 50-59 |
-| C | 60-79 |
-| B | 80-89 |
-| A | 90-100 |
+| Grade | Meaning                                         |
+| ----- | ----------------------------------------------- |
+| F     | 0-39: Failed the course and have to do a Resit. |
+| E     | 40-49                                           |
+| D     | 50-59                                           |
+| C     | 60-79                                           |
+| B     | 80-89                                           |
+| A     | 90-100                                          |
 
 **Functionality and Requirements Fulfilment**
 
