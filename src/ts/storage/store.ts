@@ -1,4 +1,4 @@
-import type { AuthUser } from '../types/auth.ts';
+import type { CurrentUser } from '../types/auth.ts';
 
 export function writeToken(accessToken: string) {
   try {
@@ -30,7 +30,7 @@ export function deleteToken(): void {
   }
 }
 
-export function writeCurrentUser(currentUser: AuthUser): void {
+export function writeCurrentUser(currentUser: CurrentUser): void {
   try {
     localStorage.setItem('currentUser', JSON.stringify(currentUser));
   } catch (error) {
@@ -40,13 +40,13 @@ export function writeCurrentUser(currentUser: AuthUser): void {
   }
 }
 
-export function readCurrentUser(): AuthUser | null {
+export function readCurrentUser(): CurrentUser | null {
   try {
     const rawString = localStorage.getItem('currentUser');
     if (rawString === null) {
       return null;
     }
-    return JSON.parse(rawString) as AuthUser;
+    return JSON.parse(rawString) as CurrentUser;
   } catch (error) {
     // Add custom error handling later on
     console.error('Failed to read currentUser from localStorage: ' + error); // Console error to bypass linting for now

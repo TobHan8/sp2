@@ -11,3 +11,6 @@ export const AUTH_LOGIN_URL = 'auth/login';
 // Auction House endpoints
 export const LISTINGS_URL = 'auction/listings';
 export const PROFILES_URL = 'auction/profiles';
+
+// Main app container
+export const appContainer = document.getElementById('app');

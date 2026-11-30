@@ -1,3 +1,5 @@
+import type { ApiErrorResponse } from '../types/api.ts';
+
 import { BASE_API_URL } from '../constants.ts';
 import { readToken } from '../storage/store.ts';
 
@@ -6,10 +8,6 @@ const NOROFF_API_KEY = import.meta.env.VITE_NOROFF_API_KEY;
 interface ApiClientOptions extends Omit<RequestInit, 'body'> {
   body?: unknown;
   authHeaders?: boolean;
-}
-
-interface ApiErrorResponse {
-  errors?: { message: string }[];
 }
 
 export async function apiClient<T = unknown>(
