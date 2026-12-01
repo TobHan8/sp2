@@ -1,3 +1,4 @@
+import '../main.ts';
 import { state, register } from '../state/manageState.ts';
 import { appContainer } from '../constants.ts';
 import type { RegisterBody } from '../types/auth.ts';

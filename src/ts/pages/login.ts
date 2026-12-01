@@ -1,5 +1,5 @@
+import '../main.ts';
 import type { LoginBody } from '../types/auth.ts';
-
 import { state, logIn } from '../state/manageState.ts';
 import { appContainer } from '../constants.ts';
 
