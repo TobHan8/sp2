@@ -1,3 +1,31 @@
+@use 'variables' as *;
+
+h1 {
+  font-weight: $bold;
+  font-size: $heading-m;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: $heading-s;
+  }
+}
+
+a {
+  text-decoration: none;
+}
+
+a:visited {
+  color: $secondary;
+}
+
+.reg-log-link {
+  font-size: $link-text;
+}
+
+/* ### FONTS #### */
+
 /* open-sans-regular - latin */
 @font-face {
   font-display: swap; /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */

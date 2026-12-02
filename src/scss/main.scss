@@ -1,8 +1,44 @@
 @use 'variables' as *;
-@use '../../node_modules/bootstrap/scss/bootstrap.scss' as * with (
-  $primary: $primary,
+@use 'bootstrap/scss/bootstrap' as * with (
+  /* ### BOOTSTRAP OVERRIDES ### */ /* --- COLORS --- */ $primary: $primary,
   $secondary: $secondary,
-  $white: $white
+  $white: $white,
+  /* --- SPACING --- */
+  $spacers: (
+    0: 0,
+    1: 10px,
+    2: 20px,
+    3: 30px,
+    4: 40px,
+    5: 60px,
+  ),
+  /* --- CONTAINERS --- */
+  $container-max-widths: (
+    sm: 290px,
+    md: 540px,
+    lg: 720px,
+    xl: 800px,
+    xxl: 1000px,
+  ),
+  /* --- FORMS --- */ $input-padding-y: $padding-xs,
+  $input-padding-x: $padding-s,
+  $input-font-size: $input-text,
+  $input-font-family: $font-main,
+  $input-bg: $white,
+  $input-color: $secondary,
+  $input-placeholder-color: $grey,
+  $input-border-color: transparent,
+  $input-border-width: 0,
+  $input-border-radius: $radius-s,
+  $form-label-font-size: $label-text,
+  $form-label-font-weight: $bold,
+  $form-label-color: $secondary,
+  /* --- BUTTON --- */ $btn-padding-y: $padding-xs,
+  $btn-padding-x: $padding-s,
+  $btn-color: $white,
+  $btn-border-radius: 5px,
+  $btn-font-size: $button-text-regular,
+  $btn-font-weight: $bold /* --- BUTTON SMALL --- */
 );
 
 @use 'components';

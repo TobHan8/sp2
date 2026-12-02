@@ -3,3 +3,57 @@ $primary: #a00891;
 $secondary: #0310a0;
 $tertiary: #cdeffc;
 $white: #ffffff;
+$grey: #4d4d4d;
+
+/* --- FONTS --- */
+$font-main: 'Open Sans', sans-serif;
+$font-secondary: 'Zalando Sans', 'Open Sans', sans-serif;
+$font-tertiary: 'Nerko One', 'Open Sans', sans-serif;
+$font-credits: 'Jaro', 'Open Sans', sans-serif;
+
+/* --- FONT SIZES --- */
+$heading-xs: 15px;
+$heading-s: 20px;
+$heading-m: 32px;
+$heading-l: 40px;
+
+$label-text: 20px;
+$input-text: 16px;
+$credits-input-text: 20px;
+$link-text: 15px;
+
+/* --- FONT WEIGHTS --- */
+// Note that some weights are not supported on all fonts.
+// See _typography.scss for exact support.
+$regular: 400;
+$medium: 500;
+$semi-bold: 600;
+$bold: 700;
+
+/* --- PADDING --- */
+$padding-xs: 10px;
+$padding-s: 15px;
+$padding-m: 30px;
+$padding-l: 40px;
+$padding-xl: 60px;
+
+/* --- SHADOWS --- */
+$inner-shadow-input: inset 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+$inner-shadow-search: inset 5px 5px 9.6px 1px rgba(0, 6, 73, 1);
+
+$outer-shadow-s: 0px 2px 2px 0px rgba(0, 0, 0, 0.25);
+$outer-shadow-m: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+$outer-shadow-l: 0px 8px 8px 0px rgba(0, 0, 0, 0.25);
+
+/* --- BORDERS --- */
+$radius-s: 5px;
+$radius-m: 10px;
+$radius-l: 15px;
+
+/* --- BUTTONS --- */
+$button-padding-s: 10px;
+$button-padding-regular: 10px 15px;
+
+$button-text-s: 10px;
+$button-text-regular: 15px;
+$button-text-l: 25px;

@@ -5,6 +5,7 @@ import type { RegisterBody } from '../types/auth.ts';
 import { navigateTo } from '../utils/navigation.ts';
 import { displayToast } from '../components/toast.ts';
 import { displayLoading } from '../utils/loadingIndicator.ts';
+import registerIcon from '../../assets/icons/user-plus-solid-full.svg?raw';
 
 const app = appContainer as HTMLElement;
 
@@ -24,35 +25,41 @@ export function displayRegister() {
     }, 2000);
   } else {
     app.innerHTML = `
-        <div id="title-container" class="d-flex justify-content-center my-5">
-            <h1>Register new account</h1>
+      <div class="container-800 d-flex justify-content-center align-items-center flex-column">
+        <div class=" title-container d-flex justify-content-center align-items-center flex-column">
+            <h1>REGISTER ACCOUNT</h1>
+            <span class="title-icon">${registerIcon}</span>
         </div>
+            <form id="register-form" name="register-form" class="reg-log-form d-flex flex-column p-0 gap-2">
+                <div class="label-input">
+                  <label class="form-label" for="name">Username</label>
+                  <input id="name" class="form-control" name="name" type="text" placeholder="Select your username" maxlength="20" pattern="[\\w_]+" required="true">
+                </div>
 
-        <div id="register-container" class="reg-log-container mx-auto">
+                <div class="label-input">
+                  <label class="form-label" for="email">Email @stud.noroff.no</label>
+                  <input id="email" class="form-control" name="email" type="email" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required="true">
+                </div>
 
-            <form id="register-form" name="register-form" class="register-form d-flex flex-column gap-4">
+                <div class="label-input">
+                  <label class="form-label" for="password">Password</label>
+                  <input id="password" class="form-control" name="password" type="password" placeholder="Choose a password" minlength="8" required="true">
+                </div>
 
-                <label class="fw-bold" for="name">Username</label>
-                <input id="name" class="form-control form-control-lg" name="name" type="text" placeholder="Select your username" maxlength="20" pattern="[\\w_]+" required="true">
-
-                <label class="fw-bold" for="email">Email (must end with @stud.noroff.no)</label>
-                <input id="email" class="form-control form-control-lg" name="email" type="email" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required="true">
-
-                <label class="fw-bold" for="password">Password</label>
-                <input id="password" class="form-control form-control-lg" name="password" type="password" placeholder="Choose a password" minlength="8" required="true">
-
-                <label class="fw-bold" for="password2">Confirm password</label>
-                <input id="password2" class="form-control form-control-lg" name="password2" type="password" placeholder="Repeat password" minlength="8" required="true">
-
-                <button id="submit-btn" class="reg-log-btn">REGISTER</button>
+                <div class="label-input">
+                  <label class="form-label" for="password2">Confirm password</label>
+                  <input id="password2" class="form-control" name="password2" type="password" placeholder="Repeat password" minlength="8" required="true">
+                </div>
+                <button id="submit-btn" class="btn btn-primary">REGISTER</button>
 
             </form>
 
-            <a id="login-link" href="../login/index.html" class="reg-log-link d-flex justify-content-center text-center">
-                <span>Already have an account? Click here to log in</span>
+            <a href="../login/index.html" class="reg-log-link d-flex justify-content-center text-center p-2">
+                <span>Already have an account? <br> Click here to log in</span>
             </a>
 
-        </div>
+      
+      </div>
         `;
   }
 }

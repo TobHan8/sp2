@@ -1,0 +1,43 @@
+@use 'variables' as *;
+
+@mixin page-container($max-width, $padding-inline) {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $padding-inline;
+  background-color: $tertiary;
+  border-radius: 15px;
+}
+
+.container-800 {
+  @include page-container(800px, $padding-m);
+}
+.container-1000 {
+  @include page-container(1000px, $padding-m);
+}
+
+@media (max-width: 768px) {
+  .container-800 {
+    padding-inline: 12px;
+  }
+}
+
+@mixin btns($background-color, $hover-color, $padding, $font-size) {
+  background-color: $background-color;
+  padding: $padding;
+  font-size: $font-size;
+  font-family: $font-main;
+  font-weight: $bold;
+  border: none;
+  transition: 0.3s ease;
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: $hover-color;
+    }
+  }
+
+  &:active {
+    background-color: $hover-color;
+  }
+}

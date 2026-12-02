@@ -5,6 +5,7 @@ import { appContainer } from '../constants.ts';
 import { navigateTo } from '../utils/navigation.ts';
 import { displayToast } from '../components/toast.ts';
 import { displayLoading } from '../utils/loadingIndicator.ts';
+import loginIcon from '../../assets/icons/right-to-bracket-solid-full.svg?raw';
 
 const app = appContainer as HTMLElement;
 
@@ -24,31 +25,32 @@ export function displayLogin() {
     }, 2000);
   } else {
     app.innerHTML = `
+      <div class="container-800 d-flex justify-content-center align-items-center flex-column">
 
-        <div id="title-container" class="d-flex justify-content-center my-5">
-            <h1>Log in to your account</h1>
+        <div class=" title-container d-flex justify-content-center align-items-center flex-column">
+            <h1>LOG IN</h1>
+            <span class="title-icon">${loginIcon}</span>
         </div>
 
-        <div id="login-container" class="reg-log-container mx-auto">
+          <form id="login-form" name="login-form" class="reg-log-form d-flex flex-column p-0 gap-2">
+            <div class="label-input">
+              <label class="form-label" for="email">Email @stud.noroff.no</label>
+              <input id="email" name="email" type="email" class="form-control" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required="true">
+            </div>
+            <div class="label-input">
+              <label class="form-label" for="password">Password</label>
+              <input id="password" class="form-control" name="password" type="password" placeholder="Enter your password" minlength="8" required="true">
+            </div>
+              <button id="submit-btn" class="btn btn-primary">LOG IN</button>
 
-            <form id="login-form" name="login-form" class="login-form d-flex flex-column gap-4">
+          </form>
 
-                <label class="fw-bold" for="email">Email (must end with @stud.noroff.no)</label>
-                <input id="email" name="email" type="email" class="form-control form-control-lg" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required="true">
+          <a id="register-link" href="../register/index.html" class="reg-log-link d-flex justify-content-center text-center p-2">
+              <span>Don't have an account? <br> Click here to register</span>
+          </a>
 
-                <label class="fw-bold" for="password">Password</label>
-                <input id="password" class="form-control form-control-lg" name="password" type="password" placeholder="Enter your password" minlength="8" required="true">
-
-                <button id="submit-btn" class="reg-log-btn">LOG IN</button>
-
-            </form>
-
-            <a id="register-link" href="../register/index.html" class="reg-log-link d-flex justify-content-center text-center">
-                <span>Don't have an account? Click here to register</span>
-            </a>
-
-        </div>
-        `;
+      </div>
+    `;
   }
 }
 
@@ -58,7 +60,7 @@ function validateEmail(email: string) {
   } else {
     displayToast(
       'Error!',
-      'Invalid email address! Must be a valid @stud.noroff.no address. Please try again.',
+      'Invalid email address! Must end with @stud.noroff.no Please try again.',
       'error',
     );
     return false;
