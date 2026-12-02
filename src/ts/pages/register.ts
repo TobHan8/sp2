@@ -2,21 +2,26 @@ import '../main.ts';
 import { state, register } from '../state/manageState.ts';
 import { appContainer } from '../constants.ts';
 import type { RegisterBody } from '../types/auth.ts';
+import { navigateTo } from '../utils/navigation.ts';
+import { displayToast } from '../components/toast.ts';
+import { displayLoading } from '../utils/loadingIndicator.ts';
 
 const app = appContainer as HTMLElement;
 
 function registerMain() {
-  displayRegister();
-  initRegister();
+  window.addEventListener('pageshow', () => {
+    displayRegister();
+    initRegister();
+  });
 }
 
 export function displayRegister() {
   if (state.isLoggedIn) {
-    app.innerHTML = `
-    <div id="title-container" class="d-flex justify-content-center my-5"> 
-        <h1>Register new account</h1>
-    </div>
-    `;
+    app.innerHTML = '';
+    displayToast('Attention!', 'You are already logged in!', 'info');
+    setTimeout(() => {
+      navigateTo('index.html');
+    }, 2000);
   } else {
     app.innerHTML = `
         <div id="title-container" class="d-flex justify-content-center my-5">
@@ -43,7 +48,7 @@ export function displayRegister() {
 
             </form>
 
-            <a id="login-link" class="reg-log-link d-flex justify-content-center text-center">
+            <a id="login-link" href="../login/index.html" class="reg-log-link d-flex justify-content-center text-center">
                 <span>Already have an account? Click here to log in</span>
             </a>
 
@@ -56,9 +61,11 @@ function validateEmail(email: string) {
   if (email.endsWith('@stud.noroff.no')) {
     return true;
   } else {
-    console.log(
+    displayToast(
       'Error!',
-      'Invalid email address! Must be a valid @stud.noroff.no address. Please try again.',
+      'Invalid email address! Must end with ' +
+        `@stud.noroff.no` +
+        ' Please try again.',
       'error',
     );
     return false;
@@ -67,7 +74,11 @@ function validateEmail(email: string) {
 
 function validatePassword(password: string, password2: string) {
   if (password !== password2) {
-    console.log('Error!', 'Passwords do not match. Please try again.', 'error');
+    displayToast(
+      'Error!',
+      'Passwords do not match. Please try again.',
+      'error',
+    );
     return false;
   } else {
     return true;
@@ -75,19 +86,6 @@ function validatePassword(password: string, password2: string) {
 }
 
 export function initRegister() {
-  // Add if/else block for logincheck and automatic navigation
-
-  const loginLink = document.getElementById('login-link');
-
-  if (!(loginLink instanceof HTMLAnchorElement)) {
-    return;
-  }
-
-  loginLink.addEventListener('click', () => {
-    // Add navigation function later
-    console.log('Navigate to /login');
-  });
-
   const registerForm = document.getElementById('register-form');
 
   if (!(registerForm instanceof HTMLFormElement)) {
@@ -113,14 +111,27 @@ export function initRegister() {
       !validateEmail(formData.get('email') as string)
     ) {
       return;
-    } else {
-      const apiReq = await register(formObject);
+    }
 
-      if (apiReq) {
-        console.log('Success! Account registered!');
-      } else {
-        return;
-      }
+    try {
+      displayLoading('on');
+      await register(formObject);
+      displayToast(
+        'Success!',
+        'Account registered! Taking you to login page...',
+        'success',
+      );
+      setTimeout(() => {
+        navigateTo('pages/login/index.html');
+      }, 3000);
+    } catch (error) {
+      const errMsg =
+        error instanceof Error
+          ? error.message
+          : 'Failed to register, please try again';
+      displayToast('Error!', errMsg, 'error');
+    } finally {
+      displayLoading('off');
     }
   });
 }

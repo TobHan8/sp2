@@ -2,6 +2,7 @@ import type { ApiErrorResponse } from '../types/api.ts';
 
 import { BASE_API_URL } from '../constants.ts';
 import { readToken } from '../storage/store.ts';
+import { logError } from '../utils/logger.ts';
 
 const NOROFF_API_KEY = import.meta.env.VITE_NOROFF_API_KEY;
 
@@ -47,19 +48,18 @@ export async function apiClient<T = unknown>(
       const errorData: ApiErrorResponse = await response.json();
       throw new Error(
         errorData.errors?.[0]?.message ||
-          'Error! Failed to retrieve data from external API', // Add more custom error handling and classes later on
+          'Error! Something went wrong when calling API', // Add more custom error handling and classes later on
       );
     }
 
     if (response.status === 204) {
-      // No content responses on DELETE
+      // Move notification to page entry modules: displayToast('Success!', 'Deletion was successful', 'success');
       return null;
     }
 
     return (await response.json()) as T;
   } catch (error) {
-    // Add more custom error handling and classes later on
-    console.error('API-client error: ' + error); // Console error to bypass linting for now
+    logError(error); // Log error only in development, bypass linting
     throw error;
   }
 }

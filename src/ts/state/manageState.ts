@@ -9,6 +9,7 @@ import {
   deleteCurrentUser,
 } from '../storage/store.ts';
 import { registerUser, loginUser } from '../services/authService.ts';
+import { logError } from '../utils/logger.ts';
 
 export const state: StateObject = {
   currentUser: null,
@@ -22,47 +23,42 @@ export function hydrateState(): boolean {
     const currentUser = readCurrentUser();
 
     if (currentUser && token !== null) {
+      // User is logged in
       state.currentUser = currentUser;
       state.isLoggedIn = true;
       return true as boolean;
     } else {
+      state.currentUser = null;
+      state.isLoggedIn = false;
       return false as boolean; // No user logged in
     }
   } catch (error) {
-    console.error('State hydration failed: ', error); // Bypass linting for now with console.error
+    logError(error); // Log only in development
+    logOut(); // Clear localStorage if data is corrupted
     return false as boolean;
   }
 }
 
-export async function register(userInput: RegisterBody): Promise<boolean> {
-  try {
-    await registerUser(userInput);
-    return true as boolean; // Add success notification
-  } catch (error) {
-    console.error('Failed to register: ', error);
-    return false as boolean; // Add custom error handling later on
+export async function register(userInput: RegisterBody): Promise<void> {
+  const response = await registerUser(userInput);
+  if (!response) {
+    throw new Error('Failed to register! Please try again');
   }
 }
 
-export async function logIn(userInput: LoginBody): Promise<boolean> {
-  try {
-    const response = await loginUser(userInput);
-    if (!response) {
-      return false as boolean;
-    }
-    const { accessToken, ...userData } = response.data;
-
-    writeToken(accessToken);
-    writeCurrentUser(userData);
-
-    state.currentUser = userData;
-    state.isLoggedIn = true;
-
-    return true as boolean; // Add success notification
-  } catch (error) {
-    console.error('Failed to log in: ', error);
-    return false as boolean; // Add custom error handling later on
+export async function logIn(userInput: LoginBody): Promise<void> {
+  const response = await loginUser(userInput);
+  if (!response) {
+    throw new Error('Failed to log in! Please try again');
   }
+
+  const { accessToken, ...userData } = response.data;
+
+  writeToken(accessToken);
+  writeCurrentUser(userData);
+
+  state.currentUser = userData;
+  state.isLoggedIn = true;
 }
 
 export function logOut(): void {
@@ -72,5 +68,4 @@ export function logOut(): void {
   state.currentUser = null;
   state.isLoggedIn = false;
   state.credits = null;
-  // Add success notification
 }

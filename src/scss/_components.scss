@@ -1,0 +1,14 @@
+@use 'variables' as *;
+
+/* ### LOADING INDICATOR ### */
+.loading-container {
+  position: absolute;
+  top: 200px;
+  left: 50px;
+  color: $white;
+  background-color: $secondary;
+  padding: 15px;
+  border-radius: 5px;
+  font-family: 'Open Sans';
+  font-weight: bold;
+}

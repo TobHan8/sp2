@@ -2,22 +2,26 @@ import '../main.ts';
 import type { LoginBody } from '../types/auth.ts';
 import { state, logIn } from '../state/manageState.ts';
 import { appContainer } from '../constants.ts';
+import { navigateTo } from '../utils/navigation.ts';
+import { displayToast } from '../components/toast.ts';
+import { displayLoading } from '../utils/loadingIndicator.ts';
 
 const app = appContainer as HTMLElement;
 
 function loginMain() {
-  displayLogin();
-  initLogin();
+  window.addEventListener('pageshow', () => {
+    displayLogin();
+    initLogin();
+  });
 }
 
 export function displayLogin() {
   if (state.isLoggedIn) {
-    app.innerHTML = `
-
-        <div id="title-container" class="class="d-flex justify-content-center my-5">
-            <h1>You are already logged in!</h1>
-        </div>
-        `;
+    app.innerHTML = '';
+    displayToast('Attention!', 'You are already logged in!', 'info');
+    setTimeout(() => {
+      navigateTo('index.html');
+    }, 2000);
   } else {
     app.innerHTML = `
 
@@ -39,7 +43,7 @@ export function displayLogin() {
 
             </form>
 
-            <a id="register-link" class="reg-log-link d-flex justify-content-center text-center">
+            <a id="register-link" href="../register/index.html" class="reg-log-link d-flex justify-content-center text-center">
                 <span>Don't have an account? Click here to register</span>
             </a>
 
@@ -52,8 +56,7 @@ function validateEmail(email: string) {
   if (email.endsWith('@stud.noroff.no')) {
     return true;
   } else {
-    // Console error to bypass linting for now
-    console.error(
+    displayToast(
       'Error!',
       'Invalid email address! Must be a valid @stud.noroff.no address. Please try again.',
       'error',
@@ -62,20 +65,7 @@ function validateEmail(email: string) {
   }
 }
 
-export async function initLogin() {
-  // Add isLoggedIn check and navigation later
-
-  const registerLink = document.getElementById('register-link');
-
-  if (!(registerLink instanceof HTMLAnchorElement)) {
-    return;
-  }
-
-  registerLink.addEventListener('click', () => {
-    // Add navigation function later
-    console.log('/register');
-  });
-
+export function initLogin() {
   const loginForm = document.getElementById('login-form');
 
   if (!(loginForm instanceof HTMLFormElement)) {
@@ -93,16 +83,23 @@ export async function initLogin() {
 
     if (!validateEmail(formData.get('email') as string)) {
       return;
-    } else {
-      const apiReq = await logIn(formObject);
+    }
 
-      if (apiReq) {
-        console.log('Successfully logged in!');
-        // Header display and state rehydration
-        // Navigation
-      } else {
-        return;
-      }
+    try {
+      displayLoading('on');
+      await logIn(formObject);
+      displayToast('Success!', 'You have been logged in', 'success');
+      setTimeout(() => {
+        navigateTo('index.html');
+      }, 2000);
+    } catch (error) {
+      const errMsg =
+        error instanceof Error
+          ? error.message
+          : 'Failed to log in, please try again';
+      displayToast('Error!', errMsg, 'error');
+    } finally {
+      displayLoading('off');
     }
   });
 }
