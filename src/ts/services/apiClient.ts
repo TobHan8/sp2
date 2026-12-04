@@ -3,6 +3,7 @@ import type { ApiErrorResponse } from '../types/api.ts';
 import { BASE_API_URL } from '../constants.ts';
 import { readToken } from '../storage/store.ts';
 import { logError } from '../utils/logger.ts';
+import { displayLoading } from '../utils/loadingIndicator.ts';
 
 const NOROFF_API_KEY = import.meta.env.VITE_NOROFF_API_KEY;
 
@@ -42,6 +43,7 @@ export async function apiClient<T = unknown>(
   }
 
   try {
+    displayLoading('on');
     const response = await fetch(BASE_API_URL + endpoint, config);
 
     if (!response.ok) {
@@ -61,6 +63,8 @@ export async function apiClient<T = unknown>(
   } catch (error) {
     logError(error); // Log error only in development, bypass linting
     throw error;
+  } finally {
+    displayLoading('off');
   }
 }
 

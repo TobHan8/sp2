@@ -22,22 +22,33 @@
   }
 }
 
-@mixin btns($background-color, $hover-color, $padding, $font-size) {
+@mixin btns(
+  $background-color,
+  $hover-color,
+  $padding,
+  $font-size,
+  $border-radius,
+  $shadow
+) {
   background-color: $background-color;
   padding: $padding;
   font-size: $font-size;
   font-family: $font-main;
   font-weight: $bold;
   border: none;
+  border-radius: $border-radius;
   transition: 0.3s ease;
+  box-shadow: $shadow;
 
   @media (hover: hover) {
     &:hover {
       background-color: $hover-color;
+      color: $white;
     }
   }
 
   &:active {
     background-color: $hover-color;
+    color: $white;
   }
 }

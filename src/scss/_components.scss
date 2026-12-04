@@ -31,6 +31,30 @@ input {
     $primary,
     $secondary,
     $button-padding-regular,
-    $button-text-regular
+    $button-text-regular,
+    $radius-s,
+    $outer-shadow-m
+  );
+}
+
+.btn-primary-s {
+  @include btns(
+    $primary,
+    $secondary,
+    $button-padding-s,
+    $button-text-s,
+    $radius-s,
+    $outer-shadow-m
+  );
+}
+
+.btn-primary-l {
+  @include btns(
+    $primary,
+    $secondary,
+    $button-padding-l,
+    $button-text-l,
+    $radius-m,
+    $outer-shadow-l
   );
 }

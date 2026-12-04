@@ -1,1 +1,216 @@
 import '../main.ts';
+import { appContainer } from '../constants.ts';
+import { getAllListings } from '../services/listingService.ts';
+import type { Listing } from '../types/listing.ts';
+import { displayToast } from '../components/toast.ts';
+import { logError } from '../utils/logger.ts';
+import logoFull256 from '../../assets/images/logo-full-x256.svg';
+import howDoesSvg from '../../assets/images/how-does-it-work-desktop.svg';
+import howDoesSvgMobile from '../../assets/images/how-does-it-work-mobile.svg';
+import creditsIcon from '../../assets/icons/coins-solid-full.svg?raw';
+import countdownIcon from '../../assets/icons/hourglass-half-solid-full.svg?raw';
+import { countdown } from '../utils/countdown.ts';
+import { navigateTo } from '../utils/navigation.ts';
+
+function indexMain() {
+  window.addEventListener('pageshow', () => {
+    displayIndex();
+    initIndex();
+  });
+}
+
+let currentPage: number;
+
+async function initIndex() {
+  currentPage = 1;
+
+  await fetchListings(currentPage);
+
+  document.getElementById('load-btn')?.addEventListener('click', () => {
+    if (!isFetching) {
+      currentPage++;
+      fetchListings(currentPage);
+    }
+  });
+}
+
+function displayIndex() {
+  const app = appContainer as HTMLElement;
+  app.classList.add('mx-auto');
+  app.innerHTML = `
+        <div id="carousel-container" class="carousel-container"></div>
+        <div class="index-title-container mx-auto p-2 mb-4">
+            <h1>ALL LISTINGS<h1>
+        </div>
+        <div id="index-listings-container" class="mx-auto index-listings-container"></div>
+        <div class="d-flex justify-content-center m-4">
+            <button id="load-btn" class="btn btn-primary-l">LOAD MORE</button>
+        </div>
+        <div class="how-does-container mx-auto">
+            <img src="${howDoesSvg}" alt="Illustrations of information about auction process">
+        </div>
+        <div class="how-does-container-mobile mx-auto p-4">
+            <img src="${howDoesSvgMobile}" alt="Illustrations of information about auction process">
+        </div>
+    `;
+}
+
+function renderListings(listing: Listing, container: HTMLElement): void {
+  const listingContainer = document.createElement('div');
+  listingContainer.classList.add('index-listing-container');
+  container.appendChild(listingContainer);
+
+  const top = document.createElement('div');
+  top.classList.add('index-listing-container-top');
+  listingContainer.appendChild(top);
+
+  const topLeft = document.createElement('a');
+  topLeft.classList.add('index-listing-top-left');
+  topLeft.href = `${import.meta.env.BASE_URL}pages/listing/index.html?id=${listing.id}`;
+  top.appendChild(topLeft);
+  topLeft.ariaLabel = `Click for more details on ${listing.title}`;
+
+  const isImage = listing.media[0];
+  if (!isImage) {
+    const defaultImg = document.createElement('img');
+    defaultImg.src = logoFull256;
+    defaultImg.alt = 'Logo placeholder';
+    topLeft.appendChild(defaultImg);
+  } else {
+    const img = document.createElement('img');
+    img.src = listing.media[0].url;
+    img.alt = listing.media[0].alt || listing.title;
+    topLeft.appendChild(img);
+
+    img.addEventListener('error', () => {
+      img.src = logoFull256;
+      img.alt = 'Logo placeholder';
+    });
+  }
+
+  const topRight = document.createElement('div');
+  topRight.classList.add('index-listing-top-right');
+  top.appendChild(topRight);
+
+  const bidContainer = document.createElement('div');
+  bidContainer.classList.add('index-bid-container');
+  topRight.appendChild(bidContainer);
+
+  const bidIcon = document.createElement('span');
+  bidIcon.classList.add('index-listing-bid-icon');
+  bidIcon.innerHTML = creditsIcon;
+  bidContainer.appendChild(bidIcon);
+
+  let highestBid = 0;
+  const bids = listing.bids ?? [];
+
+  for (let i = 0; i < bids.length; i++) {
+    const bid = bids[i];
+    if (bid.amount > highestBid) {
+      highestBid = bid.amount;
+    }
+  }
+
+  const bidAmount = document.createElement('span');
+  bidAmount.classList.add('index-bid-amount');
+  bidAmount.textContent = `${highestBid}`;
+  bidContainer.appendChild(bidAmount);
+
+  const countContainer = document.createElement('div');
+  countContainer.classList.add('index-count-container');
+  topRight.appendChild(countContainer);
+
+  const countIcon = document.createElement('span');
+  countIcon.classList.add('index-count-icon');
+  countIcon.innerHTML = countdownIcon;
+  countContainer.appendChild(countIcon);
+
+  const countText = document.createElement('span');
+  countContainer.appendChild(countText);
+
+  setInterval(() => {
+    countText.innerHTML = countdown(listing.endsAt, 'nosec');
+  }, 1000);
+
+  const bottom = document.createElement('div');
+  bottom.classList.add('listing-container-bottom');
+  listingContainer.appendChild(bottom);
+
+  const title = document.createElement('h2');
+  if (listing.title.length > 25) {
+    title.textContent = listing.title.slice(0, 25) + '...';
+  } else {
+    title.textContent = listing.title;
+  }
+  title.classList.add('index-listing-title');
+  bottom.appendChild(title);
+
+  const bidBtn = document.createElement('btn');
+  bidBtn.textContent = 'BID NOW';
+  bidBtn.classList.add('btn', 'btn-primary-s');
+  bidBtn.style.width = '100%';
+  bottom.appendChild(bidBtn);
+
+  bidBtn.addEventListener('click', () => {
+    navigateTo(
+      `${import.meta.env.BASE_URL}pages/listing/index.html?id=${listing.id}`,
+    );
+  });
+}
+
+let isFetching: boolean = false;
+
+async function fetchListings(page: number): Promise<void> {
+  if (isFetching) {
+    return;
+  }
+
+  isFetching = true;
+
+  const loadBtn = document.getElementById('load-btn') as HTMLButtonElement;
+  loadBtn.textContent = 'LOADING...';
+  loadBtn.disabled = true;
+
+  try {
+    const response = await getAllListings(page, 16);
+    if (!response) {
+      displayToast(
+        'Error!',
+        'Failed to load listings. Please try again.',
+        'error',
+      );
+      return;
+    }
+
+    const listings = response.data;
+    const meta = response.meta;
+
+    const container = document.getElementById('index-listings-container');
+
+    if (!container) {
+      return;
+    }
+
+    listings.forEach((listing) => renderListings(listing, container));
+
+    if (meta.isLastPage) {
+      loadBtn.style.display = 'none';
+    } else {
+      loadBtn.textContent = 'LOAD MORE';
+      loadBtn.disabled = false;
+    }
+  } catch (error) {
+    loadBtn.textContent = 'TRY AGAIN';
+    loadBtn.disabled = false;
+    displayToast(
+      'Error!',
+      'Something went wrong when loading posts. Please try again.',
+      'error',
+    );
+    logError(error);
+  } finally {
+    isFetching = false;
+  }
+}
+
+indexMain();

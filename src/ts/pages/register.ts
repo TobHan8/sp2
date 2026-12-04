@@ -16,7 +16,7 @@ function registerMain() {
   });
 }
 
-export function displayRegister() {
+function displayRegister() {
   if (state.isLoggedIn) {
     app.innerHTML = '';
     displayToast('Attention!', 'You are already logged in!', 'info');
@@ -60,7 +60,7 @@ export function displayRegister() {
 
       
       </div>
-        `;
+    `;
   }
 }
 
