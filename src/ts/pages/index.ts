@@ -22,9 +22,17 @@ function indexMain() {
 }
 
 let currentPage: number;
+let currentTag: string | undefined;
 
 async function initIndex() {
   currentPage = 1;
+  currentTag =
+    new URLSearchParams(window.location.search).get('tag') ?? undefined;
+
+  const heading = document.querySelector('.index-title-container h1');
+  if (heading && currentTag) {
+    heading.textContent = currentTag.toUpperCase();
+  }
 
   await fetchListings(currentPage);
 
@@ -157,9 +165,7 @@ function renderListings(listing: Listing, container: HTMLElement): void {
   bottom.appendChild(bidBtn);
 
   bidBtn.addEventListener('click', () => {
-    navigateTo(
-      `${import.meta.env.BASE_URL}pages/listing/index.html?id=${listing.id}`,
-    );
+    navigateTo(`pages/listing/index.html?id=${listing.id}`);
   });
 }
 
@@ -173,12 +179,11 @@ async function fetchListings(page: number): Promise<void> {
   isFetching = true;
 
   const loadBtn = document.getElementById('load-btn') as HTMLButtonElement;
-  loadBtn.ariaLabel = 'Click to load more listings';
   loadBtn.textContent = 'LOADING...';
   loadBtn.disabled = true;
 
   try {
-    const response = await getAllListings(page, 16);
+    const response = await getAllListings(page, 16, currentTag);
     if (!response) {
       displayToast(
         'Error!',
@@ -195,6 +200,30 @@ async function fetchListings(page: number): Promise<void> {
 
     if (!container) {
       return;
+    }
+
+    if (listings.length === 0) {
+      const noContainer = document.createElement('div');
+      noContainer.classList.add('no-listing-container', 'd-flex');
+      container.appendChild(noContainer);
+
+      const msg = document.createElement('p');
+      msg.classList.add('no-listings-msg', 'mb-0');
+      msg.textContent = 'No listings in this category :(';
+      const msg2 = document.createElement('p');
+      msg2.classList.add('no-listings-msg', 'mb-0');
+      msg2.textContent = 'Click below to see all listings...';
+      msg.append(msg2);
+      noContainer.append(msg);
+
+      const allBtn = document.createElement('button');
+      allBtn.classList.add('btn', 'btn-primary-l');
+      allBtn.textContent = 'ALL LISTINGS';
+      noContainer.appendChild(allBtn);
+
+      allBtn.addEventListener('click', () => {
+        navigateTo('index.html');
+      });
     }
 
     listings.forEach((listing) => renderListings(listing, container));

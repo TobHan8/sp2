@@ -118,9 +118,7 @@ function renderListings(listing: Listing, container: HTMLElement): void {
   listingContainer.appendChild(bidBtn);
 
   bidBtn.addEventListener('click', () => {
-    navigateTo(
-      `${import.meta.env.BASE_URL}pages/listing/index.html?id=${listing.id}`,
-    );
+    navigateTo(`pages/listing/index.html?id=${listing.id}`);
   });
 }
 
