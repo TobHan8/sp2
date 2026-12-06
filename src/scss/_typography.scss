@@ -4,6 +4,7 @@ h1 {
   font-weight: $bold;
   font-size: $heading-m;
   text-align: center;
+  color: $secondary;
 }
 
 @media (max-width: 768px) {

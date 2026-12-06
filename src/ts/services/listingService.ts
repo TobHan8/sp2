@@ -8,3 +8,9 @@ export function getAllListings(page: number, limit: number) {
     LISTINGS_URL + `?page=${page}&limit=${limit}&_bids=true&_active=true`,
   );
 }
+
+export function getCarouselListings(limit: number) {
+  return get<ApiResponse<Listing[]>>(
+    LISTINGS_URL + `?_active=true&sort=endsAt&sortOrder=asc&limit=${limit}`,
+  );
+}

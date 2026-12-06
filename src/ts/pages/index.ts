@@ -11,10 +11,12 @@ import creditsIcon from '../../assets/icons/coins-solid-full.svg?raw';
 import countdownIcon from '../../assets/icons/hourglass-half-solid-full.svg?raw';
 import { countdown } from '../utils/countdown.ts';
 import { navigateTo } from '../utils/navigation.ts';
+import { initCarousel } from '../components/carousel.ts';
 
 function indexMain() {
   window.addEventListener('pageshow', () => {
     displayIndex();
+    initCarousel();
     initIndex();
   });
 }
@@ -73,11 +75,13 @@ function renderListings(listing: Listing, container: HTMLElement): void {
   const isImage = listing.media[0];
   if (!isImage) {
     const defaultImg = document.createElement('img');
+    defaultImg.fetchPriority = 'high';
     defaultImg.src = logoFull256;
     defaultImg.alt = 'Logo placeholder';
     topLeft.appendChild(defaultImg);
   } else {
     const img = document.createElement('img');
+    img.fetchPriority = 'high';
     img.src = listing.media[0].url;
     img.alt = listing.media[0].alt || listing.title;
     topLeft.appendChild(img);
@@ -146,6 +150,7 @@ function renderListings(listing: Listing, container: HTMLElement): void {
   bottom.appendChild(title);
 
   const bidBtn = document.createElement('btn');
+  bidBtn.ariaLabel = 'Click to bid on this item';
   bidBtn.textContent = 'BID NOW';
   bidBtn.classList.add('btn', 'btn-primary-s');
   bidBtn.style.width = '100%';
@@ -168,6 +173,7 @@ async function fetchListings(page: number): Promise<void> {
   isFetching = true;
 
   const loadBtn = document.getElementById('load-btn') as HTMLButtonElement;
+  loadBtn.ariaLabel = 'Click to load more listings';
   loadBtn.textContent = 'LOADING...';
   loadBtn.disabled = true;
 
