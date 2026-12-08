@@ -27,3 +27,7 @@ export function getProfileBids(name: string) {
     `${PROFILES_URL}/${name}/bids?_listings=true`,
   );
 }
+
+export function getProfileWins(name: string) {
+  return get<ApiResponse<Listing[]>>(`${PROFILES_URL}/${name}/wins`);
+}
