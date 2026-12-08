@@ -1,24 +1,26 @@
 import { defineConfig, configDefaults } from 'vitest/config';
 
 export default defineConfig({
-    base: '/sp2/',
-    build: {
-        rolldownOptions: {
-            input: {
-                main: 'index.html',
-                // Add next pages here...
-            },
-        },
+  base: '/sp2/',
+  build: {
+    rolldownOptions: {
+      input: {
+        main: 'index.html',
+        login: 'pages/login/index.html',
+        register: 'pages/register/index.html',
+        profile: 'pages/profile/index.html',
+      },
     },
-    css: {
-        preprocessorOptions: {
-            scss: {
-                quietDeps: true,
-                silenceDeprecations: ['import', 'global-builtin', 'color-functions'],
-            },
-        },
+  },
+  css: {
+    preprocessorOptions: {
+      scss: {
+        quietDeps: true,
+        silenceDeprecations: ['import', 'global-builtin', 'color-functions'],
+      },
     },
-    test: {
-        exclude: [...configDefaults.exclude, 'e2e/**'],
-    },
+  },
+  test: {
+    exclude: [...configDefaults.exclude, 'e2e/**'],
+  },
 });
