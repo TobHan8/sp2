@@ -11,6 +11,7 @@ import {
 import { registerUser, loginUser } from '../services/authService.ts';
 import { logError } from '../utils/logger.ts';
 import { displayToast } from '../components/toast.ts';
+import { getProfile } from '../services/profileService.ts';
 
 export const state: StateObject = {
   currentUser: null,
@@ -71,4 +72,14 @@ export function logOut(): void {
   state.credits = null;
 
   displayToast('Success!', 'You have been logged out', 'success');
+}
+
+export async function getCredits(): Promise<void> {
+  if (!state.currentUser) {
+    return;
+  }
+  const response = await getProfile(state.currentUser.name);
+  if (response) {
+    state.credits = response.data.credits;
+  }
 }

@@ -412,3 +412,10 @@ export function displayHeader() {
   header.appendChild(subheader);
   renderSubCatBtns(subheader);
 }
+
+export function hydrateHeaderCredits(): void {
+  const creditsElement = document.querySelector('.header-credits-amount');
+  if (creditsElement) {
+    creditsElement.textContent = String(state.credits ?? 0);
+  }
+}
