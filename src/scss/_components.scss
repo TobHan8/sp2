@@ -58,3 +58,9 @@ input {
     $outer-shadow-l
   );
 }
+
+.btn-outline-primary {
+  border: none;
+  box-shadow: inset 0 0 0 2px $primary;
+  color: $primary;
+}

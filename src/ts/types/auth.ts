@@ -1,6 +1,10 @@
+import type { Media } from '../types/listing.ts';
+
 export interface AuthUser {
   name: string;
   email: string;
+  avatar: Media;
+  banner: Media;
   accessToken: string;
 }
 

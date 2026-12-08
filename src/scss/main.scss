@@ -38,7 +38,13 @@
   $btn-color: $white,
   $btn-border-radius: 5px,
   $btn-font-size: $button-text-regular,
-  $btn-font-weight: $bold /* --- BUTTON SMALL --- */
+  $btn-font-weight: $bold,
+  $btn-transition: (
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+  )
 );
 
 @use 'components';

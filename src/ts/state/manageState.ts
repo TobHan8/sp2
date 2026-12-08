@@ -10,6 +10,7 @@ import {
 } from '../storage/store.ts';
 import { registerUser, loginUser } from '../services/authService.ts';
 import { logError } from '../utils/logger.ts';
+import { displayToast } from '../components/toast.ts';
 
 export const state: StateObject = {
   currentUser: null,
@@ -68,4 +69,6 @@ export function logOut(): void {
   state.currentUser = null;
   state.isLoggedIn = false;
   state.credits = null;
+
+  displayToast('Success!', 'You have been logged out', 'success');
 }

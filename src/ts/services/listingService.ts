@@ -22,3 +22,8 @@ export function getCarouselListings(limit: number) {
     LISTINGS_URL + `?_active=true&sort=endsAt&sortOrder=asc&limit=${limit}`,
   );
 }
+
+export function searchListings(query: string) {
+  const searchParams = new URLSearchParams({ q: query });
+  return get<ApiResponse<Listing[]>>(`${LISTINGS_URL}/search?${searchParams}`);
+}

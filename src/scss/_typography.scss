@@ -5,9 +5,10 @@ h1 {
   font-size: $heading-m;
   text-align: center;
   color: $secondary;
+  margin-bottom: unset;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
   h1 {
     font-size: $heading-s;
   }
@@ -15,14 +16,26 @@ h1 {
 
 a {
   text-decoration: none;
+  color: $white;
 }
 
-a:visited {
+.header-menu a,
+.header-menu a:visited {
   color: $secondary;
+}
+
+.dropdown-new-listing a,
+.dropdown-new-listing a:visited {
+  color: $white;
 }
 
 .reg-log-link {
   font-size: $link-text;
+  color: $secondary;
+}
+
+.reg-log-link:visited {
+  color: $secondary;
 }
 
 /* ### FONTS #### */

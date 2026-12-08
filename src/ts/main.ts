@@ -3,6 +3,7 @@ import { hydrateState } from './state/manageState.ts';
 import './errors/globalErrors.ts';
 import './components/toast.ts';
 import '../scss/main.scss';
+import { displayHeader } from '../ts/components/header.ts';
 
 hydrateState();
 window.addEventListener('storage', (event) => {
@@ -10,3 +11,5 @@ window.addEventListener('storage', (event) => {
     hydrateState();
   }
 });
+
+displayHeader();

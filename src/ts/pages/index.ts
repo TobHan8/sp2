@@ -12,6 +12,7 @@ import countdownIcon from '../../assets/icons/hourglass-half-solid-full.svg?raw'
 import { countdown } from '../utils/countdown.ts';
 import { navigateTo } from '../utils/navigation.ts';
 import { initCarousel } from '../components/carousel.ts';
+import { searchListings } from '../services/listingService.ts';
 
 function indexMain() {
   window.addEventListener('pageshow', () => {
@@ -26,12 +27,17 @@ let currentTag: string | undefined;
 
 async function initIndex() {
   currentPage = 1;
-  currentTag =
-    new URLSearchParams(window.location.search).get('tag') ?? undefined;
+
+  const params = new URLSearchParams(window.location.search);
+  currentTag = params.get('tag') ?? undefined;
+  const searchQuery = params.get('q');
 
   const heading = document.querySelector('.index-title-container h1');
   if (heading && currentTag) {
     heading.textContent = currentTag.toUpperCase();
+  }
+  if (heading && searchQuery) {
+    heading.textContent = `RESULTS FOR ${searchQuery}`;
   }
 
   await fetchListings(currentPage);
@@ -183,7 +189,10 @@ async function fetchListings(page: number): Promise<void> {
   loadBtn.disabled = true;
 
   try {
-    const response = await getAllListings(page, 16, currentTag);
+    const searchQuery = new URLSearchParams(window.location.search).get('q');
+    const response = searchQuery
+      ? await searchListings(searchQuery)
+      : await getAllListings(page, 16, currentTag);
     if (!response) {
       displayToast(
         'Error!',
@@ -239,7 +248,7 @@ async function fetchListings(page: number): Promise<void> {
     loadBtn.disabled = false;
     displayToast(
       'Error!',
-      'Something went wrong when loading posts. Please try again.',
+      'Something went wrong when loading listings. Please try again.',
       'error',
     );
     logError(error);
