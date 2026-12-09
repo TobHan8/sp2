@@ -4,7 +4,6 @@ import successIconSvg from '../../assets/icons/circle-check-solid-full.svg?raw';
 import infoIconSvg from '../../assets/icons/circle-exclamation-solid-full.svg?raw';
 
 const toastContainer = document.createElement('div');
-document.body.appendChild(toastContainer);
 
 let timeout: number | undefined;
 
@@ -16,6 +15,9 @@ export function displayToast(
   if (timeout) {
     clearTimeout(timeout);
   }
+
+  const appendElement = document.querySelector('dialog[open]') ?? document.body;
+  appendElement.appendChild(toastContainer);
 
   toastContainer.innerHTML = '';
   toastContainer.classList.add('custom-toast-container');

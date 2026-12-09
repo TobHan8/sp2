@@ -145,7 +145,6 @@
 .title-container {
   max-width: 1000px;
   background-color: $tertiary;
-  margin-top: 60px;
   text-align: center;
   border-radius: $radius-m;
 
@@ -171,6 +170,77 @@
   color: $secondary;
   font-size: 15px;
   text-align: center;
+}
+
+.edit-profile-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* --- FORM / MODAL --- */
+.edit-profile-title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  grid-column: 1 / -1;
+  margin-top: 20px;
+
+  .edit-profile-title {
+    font-family: $font-main;
+    font-size: 32px;
+    font-weight: $bold;
+    color: $secondary;
+  }
+
+  .edit-profile-icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: $secondary;
+    }
+  }
+}
+
+.edit-form-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  order: 2;
+
+  .bio-input {
+    height: 200px;
+    box-shadow: $inner-shadow-input, $outer-shadow-m;
+    resize: none;
+  }
+}
+
+.edit-form-left {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+@media (max-width: 880px) {
+  .edit-profile-form {
+    grid-template-columns: 1fr;
+  }
+
+  .edit-form-right {
+    gap: 30px;
+    padding-bottom: 30px;
+  }
+
+  .bio-input {
+    height: 100px;
+  }
 }
 
 @media (max-width: 1100px) {

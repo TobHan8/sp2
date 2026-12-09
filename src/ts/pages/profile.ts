@@ -22,6 +22,9 @@ import wonSvg from '../../assets/icons/ranking-star-solid-full.svg?raw';
 import historySvg from '../../assets/icons/clock-rotate-left-solid-full.svg?raw';
 import editSvg from '../../assets/icons/pen-to-square-solid-full.svg?raw';
 import logOutSvg from '../../assets/icons/right-from-bracket-solid-full.svg?raw';
+import { openModal } from '../../ts/components/modal.ts';
+import { updateProfile } from '../services/profileService.ts';
+import type { Profile, UpdateProfileBody } from '../types/profile.ts';
 
 function profileMain() {
   window.addEventListener('pageshow', () => {
@@ -35,6 +38,7 @@ function profileMain() {
 }
 
 let isFetching: boolean = false;
+let profileData: Profile | null = null;
 
 async function initProfile(name: string) {
   const targetContainer = document.getElementById(
@@ -58,6 +62,10 @@ async function initProfile(name: string) {
   document.getElementById('history-btn')?.addEventListener('click', () => {
     window.location.hash = 'history';
     targetContainer.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  document.getElementById('edit-btn')?.addEventListener('click', () => {
+    openEdit(name);
   });
 
   document
@@ -114,7 +122,7 @@ function displayProfile() {
             </div>
         </div>
 
-        <div class="title-container mx-auto p-2 mb-4">
+        <div class="title-container mx-auto p-2 mb-4 mt-5">
             <h2 class="profile-grid-title"></h2>
         </div>
 
@@ -131,6 +139,7 @@ async function fetchProfile(name: string): Promise<void> {
     }
 
     const profile = response.data;
+    profileData = profile;
 
     const banner = document.querySelector<HTMLImageElement>(
       '.profile-banner-img',
@@ -363,6 +372,105 @@ function renderProfileListings(listing: Listing, container: HTMLElement): void {
 
   viewBtn.addEventListener('click', () => {
     navigateTo(`pages/listing/index.html?id=${listing.id}`);
+  });
+}
+
+function openEdit(name: string): void {
+  if (!profileData) {
+    return;
+  }
+
+  const form = document.createElement('form');
+  form.classList.add('edit-profile-form');
+
+  form.innerHTML = `
+    <div class="edit-profile-title-container">
+      <h2 id="edit-profile-title" class="edit-profile-title">EDIT PROFILE</h2>
+      <span class="edit-profile-icon" aria-hidden="true">${editSvg}</span>
+    </div>
+
+    <div class="edit-form-right">
+      <div class="label-input">
+          <label class="form-label" for="bio">Your bio</label>
+          <textarea id="bio" class="form-control bio-input" name="bio" rows="5" placeholder="Your new bio..." maxlength="150"></textarea>
+      </div>
+      <button id="submit-btn" class="btn btn-primary">CONFIRM</button>
+    </div>
+
+    <div class="edit-form-left">
+      <div class="label-input">
+          <label class="form-label" for="avatar-url">Avatar URL</label>
+          <input id="avatar-url" class="form-control" name="avatar-url" type="url" placeholder="http://www.example.com/image.jpeg">
+      </div>
+
+      <div class="label-input">
+          <label class="form-label" for="avatar-alt">Avatar description</label>
+          <input id="avatar-alt" class="form-control" name="avatar-alt" type="text" placeholder="Describe your avatar image" maxlength="50">
+      </div>
+
+      <div class="label-input">
+          <label class="form-label" for="banner-url">Banner URL</label>
+          <input id="banner-url" class="form-control" name="banner-url" type="url" placeholder="http://www.example.com/image.jpeg">
+      </div>
+
+      <div class="label-input">
+          <label class="form-label" for="banner-alt">Banner description</label>
+          <input id="banner-alt" class="form-control" name="banner-alt" type="text" placeholder="Describe the banner image" maxlength="50">
+      </div>
+    </div>
+      
+  `;
+
+  (form.querySelector('#bio') as HTMLTextAreaElement).value =
+    profileData.bio ?? '';
+  (form.querySelector('#avatar-url') as HTMLInputElement).value =
+    profileData.avatar.url ?? '';
+  (form.querySelector('#avatar-alt') as HTMLInputElement).value =
+    profileData.avatar.alt ?? '';
+  (form.querySelector('#banner-url') as HTMLInputElement).value =
+    profileData.banner.url ?? '';
+  (form.querySelector('#banner-alt') as HTMLInputElement).value =
+    profileData.banner.alt ?? '';
+
+  const modal = openModal(form);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+
+    const bio = formData.get('bio') as string;
+    const avatarUrl = formData.get('avatar-url') as string;
+    const avatarAlt = formData.get('avatar-alt') as string;
+    const bannerUrl = formData.get('banner-url') as string;
+    const bannerAlt = formData.get('banner-alt') as string;
+
+    const formObject: UpdateProfileBody = {};
+
+    if (bio) {
+      formObject.bio = bio;
+    }
+
+    if (avatarUrl) {
+      formObject.avatar = { url: avatarUrl, alt: avatarAlt };
+    }
+
+    if (bannerUrl) {
+      formObject.banner = { url: bannerUrl, alt: bannerAlt };
+    }
+
+    try {
+      await updateProfile(name, formObject);
+      displayToast('Success!', 'Your profile has been updated.', 'success');
+      modal.close();
+      fetchProfile(name);
+    } catch (error) {
+      displayToast(
+        'Error!',
+        'Failed to update profile. Please try again',
+        'error',
+      );
+      logError(error);
+    }
   });
 }
 

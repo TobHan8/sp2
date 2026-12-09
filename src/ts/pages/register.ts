@@ -37,7 +37,7 @@ function displayRegister() {
                 </div>
 
                 <div class="label-input">
-                  <label class="form-label" for="email">Email @stud.noroff.no</label>
+                  <label class="form-label" for="email">email @stud.noroff.no</label>
                   <input id="email" class="form-control" name="email" type="email" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required="true">
                 </div>
 
