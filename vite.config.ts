@@ -9,6 +9,7 @@ export default defineConfig({
         login: 'pages/login/index.html',
         register: 'pages/register/index.html',
         profile: 'pages/profile/index.html',
+        create: 'pages/create-listing/index.html',
       },
     },
   },

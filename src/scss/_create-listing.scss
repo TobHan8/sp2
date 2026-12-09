@@ -1,0 +1,87 @@
+@use 'variables' as *;
+
+.create-title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .title-icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+.create-listing-form {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 60px;
+  width: 100%;
+  padding: 30px;
+}
+
+.create-form-left,
+.create-form-right {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.create-left-right {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  justify-content: space-between;
+}
+
+.add-img-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.add-img-btn-container {
+  display: flex;
+  justify-content: center;
+  margin: 41px;
+
+  .btn {
+    display: flex;
+
+    span {
+      display: block;
+      width: 20px;
+      height: 20px;
+
+      svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        fill: $white;
+      }
+    }
+  }
+}
+
+@media (max-width: 900px) {
+  .create-listing-form {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 470px) {
+  .create-listing-form {
+    padding: 0;
+  }
+  .create-left-right {
+    flex-direction: column;
+  }
+}

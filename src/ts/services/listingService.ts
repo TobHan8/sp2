@@ -1,6 +1,10 @@
-import { get } from './apiClient.ts';
+import { get, post, put, del } from './apiClient.ts';
 import { LISTINGS_URL } from '../constants.ts';
-import type { Listing } from '../types/listing.ts';
+import type {
+  Listing,
+  CreateListing,
+  UpdateListing,
+} from '../types/listing.ts';
 import type { ApiResponse } from '../types/api.ts';
 
 export function getAllListings(page: number, limit: number, tag?: string) {
@@ -26,4 +30,22 @@ export function getCarouselListings(limit: number) {
 export function searchListings(query: string) {
   const searchParams = new URLSearchParams({ q: query });
   return get<ApiResponse<Listing[]>>(`${LISTINGS_URL}/search?${searchParams}`);
+}
+
+export function createListing(body: CreateListing) {
+  return post<ApiResponse<Listing>>(`${LISTINGS_URL}`, { body });
+}
+
+export function updateListing(id: string, body: UpdateListing) {
+  return put<ApiResponse<Listing>>(`${LISTINGS_URL}/${id}`, body);
+}
+
+export function getListing(id: string) {
+  return get<ApiResponse<Listing>>(
+    `${LISTINGS_URL}/${id}?_seller=true&_bids=true`,
+  );
+}
+
+export function deleteListing(id: string) {
+  return del<null>(`${LISTINGS_URL}/${id}`);
 }
