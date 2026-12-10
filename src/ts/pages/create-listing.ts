@@ -5,6 +5,8 @@ import { displayToast } from '../components/toast.ts';
 import { navigateTo } from '../utils/navigation.ts';
 import plusSvg from '../../assets/icons/plus-solid-full.svg?raw';
 import imageSvg from '../../assets/icons/image-solid-full.svg?raw';
+import type { CreateListing, Media } from '../types/listing.ts';
+import { createListing } from '../services/listingService.ts';
 
 function createListingMain() {
   window.addEventListener('pageshow', () => {
@@ -34,7 +36,7 @@ function displayCreateListing() {
                 <div class="create-form-left">
                     <div class="label-input">
                         <label class="form-label" for="title">Title</label>
-                        <input id="title" class="form-control" name="title" placeholder="Describe name of item" maxlength="30">
+                        <input id="title" class="form-control" name="title" placeholder="Describe name of item" maxlength="30" required="true">
                     </div>
 
                     <div class="label-input">
@@ -45,18 +47,18 @@ function displayCreateListing() {
                     <div class="create-left-right">
                         <div class="label-input">
                             <label class="form-label" for="date">End date</label>
-                            <input id="date" class="form-control" name="date" type="date">
+                            <input id="date" class="form-control" name="date" type="date" required="true">
                         </div>
 
                         <div class="label-input">
                             <label class="form-label" for="time">End time</label>
-                            <input id="time" class="form-control" name="time" type="time">
+                            <input id="time" class="form-control" name="time" type="time" required="true">
                         </div>
                     </div>
 
                     <div class="label-input">
-                        <label class="form-label" for="tag">Category tag</label>
-                        <input id="tag" class="form-control" name="tag" placeholder="clothing" maxlength="30">
+                        <label class="form-label" for="tag">Category tag (separate with commas ,)</label>
+                        <input id="tag" class="form-control" name="tag" placeholder="clothing, toy, electronics..." maxlength="30">
                     </div>
 
                 </div>
@@ -135,13 +137,76 @@ function addImage() {
   container.append(labelInput1, labelInput2);
 }
 
-function initCreateListing() {
+async function initCreateListing() {
   imageCount = 1;
 
   const addImgBtn = document.getElementById('add-img-btn');
 
   addImgBtn?.addEventListener('click', () => {
     addImage();
+  });
+
+  const createForm = document.getElementById(
+    'create-listing-form',
+  ) as HTMLFormElement;
+
+  if (!createForm) {
+    return;
+  }
+
+  createForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const formData = new FormData(createForm);
+
+    const endsAt = new Date(`${formData.get('date')}T${formData.get('time')}`);
+    const now = new Date();
+    const maxDate = new Date();
+    maxDate.setDate(now.getDate() + 30);
+
+    if (endsAt <= now || endsAt > maxDate) {
+      displayToast('Sorry!', 'End date must be within 30 days', 'error');
+      return;
+    }
+
+    const endsAtString = endsAt.toISOString();
+
+    const title = formData.get('title') as string;
+    const desc = formData.get('desc') as string;
+
+    const tagRaw = formData.get('tag') as string;
+    const tags = tagRaw
+      .toLowerCase()
+      .replaceAll(' ', '')
+      .split(',') as string[];
+
+    const urls = formData.getAll('image-url') as string[];
+    const alts = formData.getAll('image-desc') as string[];
+    const mediaArray: Media[] = [];
+
+    for (let i = 0; i < urls.length; i++) {
+      if (urls[i]) {
+        mediaArray.push({ url: urls[i], alt: alts[i] || title });
+      }
+    }
+
+    const formObject: CreateListing = {
+      title: title,
+      description: desc,
+      tags: tags,
+      media: mediaArray,
+      endsAt: endsAtString,
+    };
+
+    try {
+      await createListing(formObject);
+      displayToast('Success!', 'Listing created successfully!', 'success');
+    } catch (error) {
+      const errMsg =
+        error instanceof Error
+          ? error.message
+          : 'Failed to create listing, please try again';
+      displayToast('Error!', errMsg, 'error');
+    }
   });
 }
 

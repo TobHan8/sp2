@@ -4,7 +4,6 @@ import { appContainer } from '../constants.ts';
 import type { RegisterBody } from '../types/auth.ts';
 import { navigateTo } from '../utils/navigation.ts';
 import { displayToast } from '../components/toast.ts';
-import { displayLoading } from '../utils/loadingIndicator.ts';
 import registerIcon from '../../assets/icons/user-plus-solid-full.svg?raw';
 
 const app = appContainer as HTMLElement;
@@ -121,7 +120,6 @@ export function initRegister() {
     }
 
     try {
-      displayLoading('on');
       await register(formObject);
       displayToast(
         'Success!',
@@ -137,8 +135,6 @@ export function initRegister() {
           ? error.message
           : 'Failed to register, please try again';
       displayToast('Error!', errMsg, 'error');
-    } finally {
-      displayLoading('off');
     }
   });
 }

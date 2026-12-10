@@ -4,7 +4,6 @@ import { state, logIn } from '../state/manageState.ts';
 import { appContainer } from '../constants.ts';
 import { navigateTo } from '../utils/navigation.ts';
 import { displayToast } from '../components/toast.ts';
-import { displayLoading } from '../utils/loadingIndicator.ts';
 import loginIcon from '../../assets/icons/right-to-bracket-solid-full.svg?raw';
 
 const app = appContainer as HTMLElement;
@@ -88,7 +87,6 @@ export function initLogin() {
     }
 
     try {
-      displayLoading('on');
       await logIn(formObject);
       displayToast('Success!', 'You have been logged in', 'success');
       setTimeout(() => {
@@ -100,8 +98,6 @@ export function initLogin() {
           ? error.message
           : 'Failed to log in, please try again';
       displayToast('Error!', errMsg, 'error');
-    } finally {
-      displayLoading('off');
     }
   });
 }

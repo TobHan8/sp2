@@ -33,7 +33,7 @@ export function searchListings(query: string) {
 }
 
 export function createListing(body: CreateListing) {
-  return post<ApiResponse<Listing>>(`${LISTINGS_URL}`, { body });
+  return post<ApiResponse<Listing>>(`${LISTINGS_URL}`, body);
 }
 
 export function updateListing(id: string, body: UpdateListing) {
