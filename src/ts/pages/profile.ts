@@ -99,7 +99,7 @@ async function initProfile(name: string) {
 function displayProfile() {
   const app = appContainer as HTMLElement;
   app.innerHTML = `
-        <div class="container-1000 mt-4 p-3">
+        <div class="container-1000 p-3">
             <div class="profile-top">
                 <div class="profile-top-left">
                     <div class="profile-banner">

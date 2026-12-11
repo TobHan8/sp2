@@ -218,6 +218,7 @@
   flex-direction: column;
   justify-content: space-between;
   order: 2;
+  width: 290px;
 }
 
 .bio-input {
@@ -230,6 +231,7 @@
   display: flex;
   flex-direction: column;
   gap: 30px;
+  width: 290px;
 }
 
 @media (max-width: 880px) {

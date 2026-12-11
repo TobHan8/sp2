@@ -25,7 +25,7 @@ function displayCreateListing() {
   const app = appContainer as HTMLElement;
 
   app.innerHTML = `
-        <div class="container-1000 mt-4 p-4 mb-4">
+        <div class="container-1000 p-4">
             <div class="create-title-container">
                 <h1 class="create-title">CREATE NEW LISTING</h1>
                 <span class="title-icon">${plusSvg}</span>

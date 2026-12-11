@@ -17,6 +17,12 @@
   @include page-container(1000px, $padding-m);
 }
 
+@media (max-width: 1399px) {
+  .container-1000,
+  .container-800 {
+  }
+}
+
 @media (max-width: 768px) {
   .container-800 {
     padding-inline: 12px;

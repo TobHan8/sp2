@@ -24,7 +24,7 @@ function displayRegister() {
     }, 2000);
   } else {
     app.innerHTML = `
-      <div class="container-800 d-flex justify-content-center align-items-center flex-column mt-4">
+      <div class="container-800 d-flex justify-content-center align-items-center flex-column">
         <div class=" title-container d-flex justify-content-center align-items-center flex-column">
             <h1>REGISTER ACCOUNT</h1>
             <span class="title-icon">${registerIcon}</span>

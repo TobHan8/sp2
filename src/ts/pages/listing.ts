@@ -35,7 +35,7 @@ function displayListing() {
   const app = appContainer as HTMLElement;
 
   app.innerHTML = `
-        <div class="container-1000 mt-4 mb-4 listing-container">
+        <div class="container-1000 listing-container">
 
             <div class="listing-left">
 
