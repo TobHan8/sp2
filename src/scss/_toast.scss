@@ -7,6 +7,7 @@
   top: 200px;
   right: 50px;
   z-index: 40;
+  box-shadow: $outer-shadow-m;
 }
 
 @media (max-width: 768px) {
