@@ -107,6 +107,7 @@
   font-family: $font-main;
   color: $secondary;
   font-size: 15px;
+  word-break: break-word;
 }
 
 .tags-container {
@@ -140,6 +141,7 @@
 .single-listing-title-container {
   .single-listing-title {
     font-family: $font-secondary;
+    word-break: break-word;
   }
 }
 
@@ -408,5 +410,16 @@
   .single-listing-icon {
     width: 15px;
     height: 15px;
+  }
+}
+
+/* --- EDIT MODAL / POPUP --- */
+.edit-listing-content {
+  display: flex;
+  flex-direction: column;
+
+  .create-title-container h2 {
+    font-family: $font-main;
+    font-weight: $bold;
   }
 }

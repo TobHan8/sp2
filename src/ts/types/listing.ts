@@ -27,10 +27,10 @@ export interface CreateListing {
 }
 
 export interface UpdateListing {
-  title: string;
-  description: string;
-  tags: string[];
-  media: Media[];
+  title?: string;
+  description?: string;
+  tags?: string[];
+  media?: Media[];
 }
 
 export interface Media {

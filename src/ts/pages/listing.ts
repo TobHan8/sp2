@@ -5,10 +5,11 @@ import {
   deleteListing,
   getListing,
   placeBid,
+  updateListing,
 } from '../services/listingService.ts';
 import { appContainer } from '../constants.ts';
 import { countdown } from '../utils/countdown.ts';
-import type { Listing } from '../types/listing.ts';
+import type { Listing, UpdateListing, Media } from '../types/listing.ts';
 import logoFullSvg from '../../assets/images/logo-full-x256.svg';
 import creditsSvg from '../../assets/icons/coins-solid-full.svg?raw';
 import countDownSvg from '../../assets/icons/hourglass-half-solid-full.svg?raw';
@@ -20,6 +21,8 @@ import historySvg from '../../assets/icons/clock-rotate-left-solid-full.svg?raw'
 import trashSvg from '../../assets/icons/trash-can-solid-full.svg?raw';
 import editSvg from '../../assets/icons/pen-to-square-solid-full.svg?raw';
 import { openModal, openConfirmModal } from '../components/modal.ts';
+import plusSvg from '../../assets/icons/plus-solid-full.svg?raw';
+import imageSvg from '../../assets/icons/image-solid-full.svg?raw';
 
 function listingMain() {
   window.addEventListener('pageshow', () => {
@@ -184,7 +187,7 @@ function renderListingInfo(listing: Listing) {
   } else {
     const imgContainer = document.querySelector(
       '.seller-container',
-    ) as HTMLAnchorElement;
+    ) as HTMLElement;
     imgContainer.hidden = true;
   }
 
@@ -360,7 +363,7 @@ function initBtns(listing: Listing) {
 
   const editBtn = document.getElementById('edit-btn') as HTMLButtonElement;
   editBtn.addEventListener('click', () => {
-    //openEditModal(listing);
+    openEdit(listing);
   });
 
   const delBtn = document.getElementById('del-btn') as HTMLButtonElement;
@@ -435,6 +438,196 @@ function openBidModal(listing: Listing) {
       displayToast('Error!', errMsg, 'error');
     }
   });
+}
+
+let imageCount = 1;
+
+function openEdit(listing: Listing) {
+  imageCount = 1;
+
+  const content = document.createElement('div');
+  content.innerHTML = `
+    <div class="create-title-container">
+        <h2 class="create-title">EDIT LISTING</h2>
+        <span class="title-icon">${editSvg}</span>
+    </div>
+  `;
+  content.classList.add('edit-listing-content');
+
+  const form = document.createElement('form');
+  form.classList.add('create-listing-form');
+  content.appendChild(form);
+
+  form.innerHTML = `
+      <div class="create-form-left">
+          <div class="label-input">
+              <label class="form-label" for="title">Title</label>
+              <input id="title" class="form-control" name="title" placeholder="Describe name of item" maxlength="30">
+          </div>
+
+          <div class="label-input">
+              <label class="form-label" for="desc">Description</label>
+              <textarea id="desc" class="form-control bio-input" name="desc" rows="5" placeholder="Describe the item" maxlength="120"></textarea>
+          </div>
+
+          <div class="label-input">
+              <label class="form-label" for="tag">Category tag (separate with commas ,)</label>
+              <input id="tag" class="form-control" name="tag" placeholder="clothing, toy, electronics..." maxlength="24">
+          </div>
+
+      </div>
+
+      <div class="create-form-right">
+
+          <div class="add-img-container">
+              <div class="label-input">
+                  <label class="form-label" for="image-url">Image URL</label>
+                  <input id="image-url" class="form-control" name="image-url" type="url" placeholder="http://www.example.com/image.jpeg" maxlength="300">
+              </div>
+
+              <div class="label-input">
+                  <label class="form-label" for="img-desc">Image description</label>
+                  <textarea id="image-desc" class="form-control bio-input" name="image-desc" rows="5" placeholder="Describe the image" maxlength="120"></textarea>
+              </div>
+          </div>
+          
+          <div class="add-img-btn-container">
+              <button id="add-img-btn" type="button" class="btn btn-primary" aria-label="Add another image"><span class="add-img-icon">${plusSvg}</span><span class="add-img-icon">${imageSvg}</span></button>
+          </div>
+
+          <button id="submit-btn" class="btn btn-primary mb-4">CONFIRM</button>
+      </div>
+  `;
+
+  (form.querySelector('#title') as HTMLInputElement).value = listing.title;
+  (form.querySelector('#desc') as HTMLTextAreaElement).value =
+    listing.description ?? '';
+  (form.querySelector('#tag') as HTMLInputElement).value =
+    listing.tags.join(', ');
+  (form.querySelector('#image-url') as HTMLInputElement).value =
+    listing.media[0]?.url ?? '';
+  (form.querySelector('#image-desc') as HTMLTextAreaElement).value =
+    listing.media[0]?.alt ?? '';
+
+  const addImgBtn = form.querySelector('#add-img-btn') as HTMLButtonElement;
+  addImgBtn.addEventListener('click', () => {
+    addImage();
+  });
+
+  const modal = openModal(content);
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(form);
+
+    const title = formData.get('title') as string;
+    const desc = formData.get('desc') as string;
+    const tagRaw = formData.get('tag') as string;
+    const tags = tagRaw
+      .toLowerCase()
+      .replaceAll(' ', '')
+      .split(',') as string[];
+
+    const urls = formData.getAll('image-url') as string[];
+    const alts = formData.getAll('image-desc') as string[];
+    const mediaArray: Media[] = [];
+
+    for (let i = 0; i < urls.length; i++) {
+      if (urls[i]) {
+        mediaArray.push({ url: urls[i], alt: alts[i] || title });
+      }
+    }
+
+    const formObject: UpdateListing = {};
+
+    if (title) {
+      formObject.title = title;
+    }
+
+    if (desc) {
+      formObject.description = desc;
+    }
+
+    if (tagRaw) {
+      formObject.tags = tags;
+    }
+
+    if (mediaArray.length > 0) {
+      formObject.media = mediaArray;
+    }
+
+    openConfirmModal(
+      'CONFIRM CHANGES',
+      'Are you sure you want to make these changes?',
+      async () => {
+        try {
+          await updateListing(listing.id, formObject);
+          modal.close();
+          displayToast('Success!', 'Listing updated successfully', 'success');
+          setTimeout(() => {
+            navigateTo(`pages/listing/index.html?id=${listing.id}`);
+          }, 2000);
+        } catch (error) {
+          displayToast(
+            'Error!',
+            'Failed to update listing, please try again',
+            'error',
+          );
+          logError(error);
+        }
+      },
+    );
+  });
+}
+
+function addImage() {
+  if (imageCount === 5) {
+    displayToast('Sorry!', 'You can only add 5 images', 'error');
+    return;
+  }
+
+  imageCount++;
+
+  const container = document.querySelector('.add-img-container') as HTMLElement;
+
+  const labelInput1 = document.createElement('div');
+  labelInput1.classList.add('label-input');
+
+  const label1 = document.createElement('label');
+  label1.classList.add('form-label');
+  label1.setAttribute('for', `image-url-${imageCount}`);
+  label1.textContent = 'Image URL';
+  labelInput1.appendChild(label1);
+
+  const input1 = document.createElement('input');
+  input1.classList.add('form-control');
+  input1.id = `image-url-${imageCount}`;
+  input1.setAttribute('name', 'image-url');
+  input1.setAttribute('type', 'url');
+  input1.setAttribute('placeholder', 'http://www.example.com/image.jpeg');
+  input1.setAttribute('maxlength', '300');
+  labelInput1.appendChild(input1);
+
+  const labelInput2 = document.createElement('div');
+  labelInput2.classList.add('label-input');
+
+  const label2 = document.createElement('label');
+  label2.classList.add('form-label');
+  label2.setAttribute('for', `img-desc-${imageCount}`);
+  label2.textContent = 'Image description';
+  labelInput2.appendChild(label2);
+
+  const input2 = document.createElement('textarea');
+  input2.classList.add('form-control', 'bio-input');
+  input2.id = `img-desc-${imageCount}`;
+  input2.setAttribute('name', 'img-desc');
+  input2.setAttribute('rows', '5');
+  input2.setAttribute('maxlength', '120');
+  input2.setAttribute('placeholder', 'Describe the image');
+  labelInput2.appendChild(input2);
+
+  container.append(labelInput1, labelInput2);
 }
 
 listingMain();

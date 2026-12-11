@@ -41,7 +41,7 @@ function displayCreateListing() {
 
                     <div class="label-input">
                         <label class="form-label" for="desc">Description</label>
-                        <textarea id="desc" class="form-control bio-input" name="desc" rows="5" placeholder="Describe the item" maxlength="150"></textarea>
+                        <textarea id="desc" class="form-control bio-input" name="desc" rows="5" placeholder="Describe the item" maxlength="120"></textarea>
                     </div>
 
                     <div class="create-left-right">
@@ -58,7 +58,7 @@ function displayCreateListing() {
 
                     <div class="label-input">
                         <label class="form-label" for="tag">Category tag (separate with commas ,)</label>
-                        <input id="tag" class="form-control" name="tag" placeholder="clothing, toy, electronics..." maxlength="30">
+                        <input id="tag" class="form-control" name="tag" placeholder="clothing, toy, electronics..." maxlength="24">
                     </div>
 
                 </div>
@@ -68,12 +68,12 @@ function displayCreateListing() {
                     <div class="add-img-container">
                         <div class="label-input">
                             <label class="form-label" for="image-url">Image URL</label>
-                            <input id="image-url" class="form-control" name="image-url" type="url" placeholder="http://www.example.com/image.jpeg">
+                            <input id="image-url" class="form-control" name="image-url" type="url" placeholder="http://www.example.com/image.jpeg" maxlength="300">
                         </div>
 
                         <div class="label-input">
                             <label class="form-label" for="img-desc">Image description</label>
-                            <textarea id="img-desc" class="form-control bio-input" name="img-desc" rows="5" placeholder="Describe the image" maxlength="150"></textarea>
+                            <textarea id="img-desc" class="form-control bio-input" name="img-desc" rows="5" placeholder="Describe the image" maxlength="120"></textarea>
                         </div>
                     </div>
                     
@@ -114,6 +114,7 @@ function addImage() {
   input1.setAttribute('name', 'image-url');
   input1.setAttribute('type', 'url');
   input1.setAttribute('placeholder', 'http://www.example.com/image.jpeg');
+  input1.setAttribute('maxlength', '300');
   labelInput1.appendChild(input1);
 
   const labelInput2 = document.createElement('div');
@@ -130,7 +131,7 @@ function addImage() {
   input2.id = `img-desc-${imageCount}`;
   input2.setAttribute('name', 'img-desc');
   input2.setAttribute('rows', '5');
-  input2.setAttribute('maxlength', '150');
+  input2.setAttribute('maxlength', '120');
   input2.setAttribute('placeholder', 'Describe the image');
   labelInput2.appendChild(input2);
 

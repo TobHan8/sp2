@@ -370,8 +370,8 @@ function renderProfileListings(listing: Listing, container: HTMLElement): void {
   listingContainer.appendChild(bottom);
 
   const title = document.createElement('h3');
-  if (listing.title.length > 25) {
-    title.textContent = listing.title.slice(0, 25) + '...';
+  if (listing.title.length > 20) {
+    title.textContent = listing.title.slice(0, 20) + '...';
   } else {
     title.textContent = listing.title;
   }
@@ -407,7 +407,7 @@ function openEdit(name: string): void {
     <div class="edit-form-right">
       <div class="label-input">
           <label class="form-label" for="bio">Your bio</label>
-          <textarea id="bio" class="form-control bio-input" name="bio" rows="5" placeholder="Your new bio..." maxlength="150"></textarea>
+          <textarea id="bio" class="form-control bio-input" name="bio" rows="5" placeholder="Your new bio..." maxlength="120"></textarea>
       </div>
       <button id="submit-btn" class="btn btn-primary">CONFIRM</button>
     </div>
@@ -415,22 +415,22 @@ function openEdit(name: string): void {
     <div class="edit-form-left">
       <div class="label-input">
           <label class="form-label" for="avatar-url">Avatar URL</label>
-          <input id="avatar-url" class="form-control" name="avatar-url" type="url" placeholder="http://www.example.com/image.jpeg">
+          <input id="avatar-url" class="form-control" name="avatar-url" type="url" placeholder="http://www.example.com/image.jpeg" maxlength="300">
       </div>
 
       <div class="label-input">
           <label class="form-label" for="avatar-alt">Avatar description</label>
-          <input id="avatar-alt" class="form-control" name="avatar-alt" type="text" placeholder="Describe your avatar image" maxlength="50">
+          <input id="avatar-alt" class="form-control" name="avatar-alt" type="text" placeholder="Describe your avatar image" maxlength="120">
       </div>
 
       <div class="label-input">
           <label class="form-label" for="banner-url">Banner URL</label>
-          <input id="banner-url" class="form-control" name="banner-url" type="url" placeholder="http://www.example.com/image.jpeg">
+          <input id="banner-url" class="form-control" name="banner-url" type="url" placeholder="http://www.example.com/image.jpeg" maxlength="300">
       </div>
 
       <div class="label-input">
           <label class="form-label" for="banner-alt">Banner description</label>
-          <input id="banner-alt" class="form-control" name="banner-alt" type="text" placeholder="Describe the banner image" maxlength="50">
+          <input id="banner-alt" class="form-control" name="banner-alt" type="text" placeholder="Describe the banner image" maxlength="120">
       </div>
     </div>
       
