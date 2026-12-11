@@ -49,3 +49,7 @@ export function getListing(id: string) {
 export function deleteListing(id: string) {
   return del<null>(`${LISTINGS_URL}/${id}`);
 }
+
+export function placeBid(id: string, amount: number) {
+  return post<ApiResponse<Listing>>(`${LISTINGS_URL}/${id}/bids`, { amount });
+}

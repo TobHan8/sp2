@@ -29,11 +29,15 @@ import type { Profile, UpdateProfileBody } from '../types/profile.ts';
 function profileMain() {
   window.addEventListener('pageshow', () => {
     if (!state.currentUser) {
+      // Add public version later
       navigateTo('pages/login/index.html');
       return;
     }
+    const name =
+      new URLSearchParams(window.location.search).get('id') ??
+      state.currentUser.name;
     displayProfile();
-    initProfile(state.currentUser.name);
+    initProfile(name);
   });
 }
 
@@ -44,6 +48,13 @@ async function initProfile(name: string) {
   const targetContainer = document.getElementById(
     'profile-listings-container',
   ) as HTMLElement;
+
+  if (name !== state.currentUser?.name) {
+    const profileOwner = document.querySelector(
+      '.profile-top-right',
+    ) as HTMLElement;
+    profileOwner.hidden = true;
+  }
 
   document.getElementById('listings-btn')?.addEventListener('click', () => {
     window.location.hash = 'listings';
@@ -213,9 +224,13 @@ async function fetchProfileListings(name: string): Promise<void> {
       title = 'YOUR LISTINGS';
     }
 
-    const gridTitle = document.querySelector('.profile-grid-title');
-    if (gridTitle) {
+    const gridTitle = document.querySelector(
+      '.profile-grid-title',
+    ) as HTMLElement;
+    if (name === state.currentUser?.name) {
       gridTitle.textContent = title;
+    } else {
+      gridTitle.textContent = 'LISTINGS BY PROFILE';
     }
 
     const gridContainer = document.querySelector<HTMLElement>(
