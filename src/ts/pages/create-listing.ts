@@ -200,6 +200,9 @@ async function initCreateListing() {
     try {
       await createListing(formObject);
       displayToast('Success!', 'Listing created successfully!', 'success');
+      setTimeout(() => {
+        navigateTo(`pages/profile/index.html`);
+      }, 2000);
     } catch (error) {
       const errMsg =
         error instanceof Error

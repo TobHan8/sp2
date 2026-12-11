@@ -1,7 +1,11 @@
 import '../main.ts';
 import { displayToast } from '../components/toast.ts';
 import { state } from '../state/manageState.ts';
-import { getListing, placeBid } from '../services/listingService.ts';
+import {
+  deleteListing,
+  getListing,
+  placeBid,
+} from '../services/listingService.ts';
 import { appContainer } from '../constants.ts';
 import { countdown } from '../utils/countdown.ts';
 import type { Listing } from '../types/listing.ts';
@@ -13,9 +17,9 @@ import { navigateTo } from '../utils/navigation.ts';
 import arrLeftSvg from '../../assets/icons/chevron-left-solid-full.svg?raw';
 import arrRightSvg from '../../assets/icons/chevron-right-solid-full.svg?raw';
 import historySvg from '../../assets/icons/clock-rotate-left-solid-full.svg?raw';
-//import trashSvg from '../../assets/icons/trash-can-solid-full.svg?raw';
-//import editSvg  from '../../assets/icons/pen-to-square-solid-full.svg?raw';
-import { openModal } from '../components/modal.ts';
+import trashSvg from '../../assets/icons/trash-can-solid-full.svg?raw';
+import editSvg from '../../assets/icons/pen-to-square-solid-full.svg?raw';
+import { openModal, openConfirmModal } from '../components/modal.ts';
 
 function listingMain() {
   window.addEventListener('pageshow', () => {
@@ -76,6 +80,10 @@ function displayListing() {
 
                 <div class="bid-btn-container">
                     <button id="bid-btn-1" class="btn btn-primary">CLICK TO PLACE BID</button>
+                    <div class="owner-btns" hidden>
+                      <button id="edit-btn" class="btn btn-primary"><span class="btn-icon">${editSvg}</span>EDIT LISTING</button>
+                      <button id="del-btn" class="btn btn-primary"><span class="btn-icon">${trashSvg}</span>DELETE LISTING</button> 
+                    </div>
                 </div>
                 
                 <div class="seller-container">
@@ -157,6 +165,8 @@ function renderListingInfo(listing: Listing) {
   if (listing.seller?.name === state.currentUser?.name) {
     const bidBtn = document.getElementById('bid-btn-1') as HTMLButtonElement;
     bidBtn.hidden = true;
+    const ownerBtns = document.querySelector('.owner-btns') as HTMLElement;
+    ownerBtns.hidden = false;
   }
 
   if (listing.seller?.name !== state.currentUser?.name) {
@@ -346,6 +356,35 @@ function initBtns(listing: Listing) {
     }
 
     openBidModal(listing);
+  });
+
+  const editBtn = document.getElementById('edit-btn') as HTMLButtonElement;
+  editBtn.addEventListener('click', () => {
+    //openEditModal(listing);
+  });
+
+  const delBtn = document.getElementById('del-btn') as HTMLButtonElement;
+  delBtn.addEventListener('click', () => {
+    openConfirmModal(
+      'CONFIRM DELETION',
+      `Are you sure you want to delete ${listing.title}?`,
+      async () => {
+        try {
+          await deleteListing(listing.id);
+          displayToast('Success!', 'Your listing has been deleted', 'success');
+          setTimeout(() => {
+            navigateTo('pages/profile/index.html');
+          }, 2000);
+        } catch (error) {
+          displayToast(
+            'Error!',
+            'Failed to delete listing, please try again',
+            'error',
+          );
+          logError(error);
+        }
+      },
+    );
   });
 }
 

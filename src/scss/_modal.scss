@@ -40,3 +40,96 @@
     fill: $secondary;
   }
 }
+
+.confirm-modal {
+  max-width: 290px;
+  padding: 30px;
+  border: none;
+  border-radius: $radius-l;
+  background-color: $tertiary;
+}
+
+.confirm-modal::backdrop {
+  background-color: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(2px);
+}
+
+.close-confirm {
+  width: 30px;
+  height: 30px;
+}
+
+.confirm-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.confirm-title {
+  font-family: $font-main;
+  font-weight: $bold;
+  color: $secondary;
+  font-size: 20px;
+}
+
+.confirm-msg {
+  font-family: $font-main;
+  font-weight: $semi-bold;
+  color: $secondary;
+  font-size: 12px;
+  text-align: center;
+}
+
+.confirm-btn-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 60px;
+
+  .confirm-left-right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+
+    .confirm-btns {
+      display: block;
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      border: none;
+      border-radius: $radius-s;
+      transition: 0.3s opacity;
+
+      &:active {
+        opacity: 50%;
+      }
+      &:hover {
+        opacity: 50%;
+      }
+
+      svg {
+        fill: $white;
+      }
+    }
+    .decline-btn {
+      background-color: $secondary;
+    }
+    .confirm-btn {
+      background-color: $primary;
+    }
+    .decline-span {
+      font-weight: $semi-bold;
+      font-family: $font-main;
+      font-size: 12px;
+      color: $secondary;
+    }
+    .confirm-span {
+      font-weight: $semi-bold;
+      font-family: $font-main;
+      font-size: 12px;
+      color: $primary;
+    }
+  }
+}
