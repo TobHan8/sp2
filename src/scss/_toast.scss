@@ -47,6 +47,14 @@
   color: $white;
 }
 
+.toast-element.info {
+  color: $secondary;
+
+  svg {
+    fill: $secondary;
+  }
+}
+
 .close-btn {
   position: absolute;
   top: 0;
