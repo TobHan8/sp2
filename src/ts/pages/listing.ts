@@ -47,7 +47,7 @@ function displayListing() {
             <div class="listing-left">
 
                 <div class="listing-gallery">
-                    <img class="first-img">
+                    <img class="first-img" fetchpriority="high">
                 </div>
                 <div class="gallery-thumbnails"></div>
                 <p class="listing-description"></p>
@@ -293,6 +293,7 @@ function renderGallery(listing: Listing) {
     const thumbnailImg = document.createElement('img');
     thumbnailImg.src = media.url;
     thumbnailImg.alt = media.alt ?? `${listing.title}`;
+    thumbnailImg.fetchPriority = 'high';
     thumbnailBtn.appendChild(thumbnailImg);
 
     thumbnailImg.addEventListener('error', () => {

@@ -103,9 +103,9 @@ function displayProfile() {
             <div class="profile-top">
                 <div class="profile-top-left">
                     <div class="profile-banner">
-                        <img class="profile-banner-img">
+                        <img class="profile-banner-img" fetchpriority="high">
                         <div class="profile-avatar">
-                            <img class="profile-avatar-img">
+                            <img class="profile-avatar-img" fetchpriority="high">
                         </div>
                     </div>
                     <h1 class="profile-title"></h1>

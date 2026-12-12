@@ -63,10 +63,10 @@ function displayIndex() {
             <button id="load-btn" class="btn btn-primary-l">LOAD MORE</button>
         </div>
         <div class="how-does-container mx-auto">
-            <img src="${howDoesSvg}" alt="Illustrations of information about auction process">
+            <img src="${howDoesSvg}" alt="Illustrations of information about auction process" fetchpriority="high">
         </div>
         <div class="how-does-container-mobile mx-auto p-4">
-            <img src="${howDoesSvgMobile}" alt="Illustrations of information about auction process">
+            <img src="${howDoesSvgMobile}" alt="Illustrations of information about auction process" fetchpriority="high">
         </div>
     `;
 }
