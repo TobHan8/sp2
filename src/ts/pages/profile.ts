@@ -25,6 +25,7 @@ import logOutSvg from '../../assets/icons/right-from-bracket-solid-full.svg?raw'
 import { openModal } from '../../ts/components/modal.ts';
 import { updateProfile } from '../services/profileService.ts';
 import type { Profile, UpdateProfileBody } from '../types/profile.ts';
+import { writeCurrentUser } from '../storage/store.ts';
 
 function profileMain() {
   window.addEventListener('pageshow', () => {
@@ -474,10 +475,18 @@ function openEdit(name: string): void {
     }
 
     try {
-      await updateProfile(name, formObject);
-      displayToast('Success!', 'Your profile has been updated.', 'success');
+      const response = await updateProfile(name, formObject);
+
+      if (response && state.currentUser) {
+        state.currentUser.avatar = response.data.avatar;
+        state.currentUser.banner = response.data.banner;
+        writeCurrentUser(state.currentUser);
+      }
       modal.close();
-      fetchProfile(name);
+      displayToast('Success!', 'Your profile has been updated.', 'success');
+      setTimeout(() => {
+        navigateTo('pages/profile/index.html');
+      }, 2000);
     } catch (error) {
       displayToast(
         'Error!',
