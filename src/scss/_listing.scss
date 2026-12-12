@@ -114,11 +114,17 @@
 
 .tags-container {
   display: flex;
+  flex-wrap: wrap;
   flex-direction: row;
   font-size: 15px;
   font-weight: $bold;
   font-family: $font-main;
   gap: 10px;
+
+  @media (max-width: 540px) {
+    font-size: 10px;
+    gap: 5px;
+  }
 }
 
 .tags-title {
@@ -126,11 +132,13 @@
 }
 
 .tag-span {
+  display: flex;
+  flex-wrap: nowrap;
   font-weight: $bold;
   color: $primary;
 
   &::after {
-    content: ' /';
+    content: '/';
     color: $secondary;
   }
 }
@@ -281,6 +289,7 @@
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
 }
 
@@ -330,6 +339,8 @@
     flex-direction: column;
     gap: 18px;
     color: $secondary;
+    padding-left: 0;
+    margin: 0;
   }
 
   .bid-entry {
@@ -346,6 +357,7 @@
       width: 15px;
       border-radius: 50%;
       background-color: $primary;
+      flex-shrink: 0;
     }
 
     @media (max-width: 350px) {

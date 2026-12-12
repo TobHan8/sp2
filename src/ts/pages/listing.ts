@@ -473,7 +473,7 @@ function openEdit(listing: Listing) {
 
           <div class="label-input">
               <label class="form-label" for="tag">Category tag (separate with commas ,)</label>
-              <input id="tag" class="form-control" name="tag" placeholder="clothing, toy, electronics..." maxlength="24">
+              <input id="tag" class="form-control" name="tag" placeholder="clothing, toy, electronics..." maxlength="150">
           </div>
 
       </div>
@@ -529,6 +529,11 @@ function openEdit(listing: Listing) {
       .toLowerCase()
       .replaceAll(' ', '')
       .split(',') as string[];
+
+    if (tags.length > 8) {
+      displayToast('Error!', 'You can only add up to 8 tags', 'error');
+      return;
+    }
 
     const urls = formData.getAll('image-url') as string[];
     const alts = formData.getAll('image-desc') as string[];
