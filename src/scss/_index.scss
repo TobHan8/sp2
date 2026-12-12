@@ -1,5 +1,90 @@
 @use 'variables' as *;
 
+/* --- SEARCH BAR (LOWER VWs ONLY) --- */
+.index-search-bar-container {
+  display: none;
+}
+
+@media (max-width: 1150px) {
+  .index-search-bar-container {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    padding: 20px;
+    width: 100%;
+  }
+
+  .index-search-container,
+  .search-form {
+    width: 100%;
+  }
+
+  .index-search-container,
+  .index-search-bar {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
+
+  .index-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding-inline: 10px;
+    border-radius: $radius-s;
+    background-color: $secondary;
+    box-shadow: $inner-shadow-search;
+  }
+
+  .index-search-container,
+  .search-input {
+    width: 100%;
+  }
+
+  @media (max-width: 375px) {
+    .index-search-input {
+      font-size: 12px;
+    }
+    .index-search-bar {
+      gap: 5px;
+    }
+  }
+}
+
+/* --- CATEGORY BTNS (LOWER VWs ONLY) --- */
+.index-cat-btns {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin: 30px;
+}
+
+.index-cat-btn {
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  color: $secondary;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+}
+
+.index-cat-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: $secondary;
+  }
+}
+
+/* --- INDEX LISTINGS GRID --- */
 .index-title-container {
   background-color: $tertiary;
   border-radius: 15px;
@@ -22,11 +107,17 @@
     grid-template-columns: repeat(3, 1fr);
     width: 810px;
   }
+  .index-title-container {
+    width: 810px;
+  }
 }
 
 @media (max-width: 900px) {
   .index-listings-container {
     grid-template-columns: repeat(2, 1fr);
+    width: 560px;
+  }
+  .index-title-container {
     width: 560px;
   }
 }

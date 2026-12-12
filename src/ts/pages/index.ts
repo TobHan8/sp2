@@ -13,6 +13,9 @@ import { countdown } from '../utils/countdown.ts';
 import { navigateTo } from '../utils/navigation.ts';
 import { initCarousel } from '../components/carousel.ts';
 import { searchListings } from '../services/listingService.ts';
+import searchSvg from '../../assets/icons/magnifying-glass-solid-full.svg?raw';
+import { initSearch } from '../utils/search.ts';
+import { categories } from '../components/header.ts';
 
 function indexMain() {
   window.addEventListener('pageshow', () => {
@@ -40,6 +43,16 @@ async function initIndex() {
     heading.textContent = `RESULTS FOR ${searchQuery}`;
   }
 
+  const searchInput = document.getElementById(
+    'index-search-input',
+  ) as HTMLInputElement;
+
+  if (searchQuery) {
+    searchInput.value = searchQuery;
+  }
+  initSearch(searchInput);
+  renderIndexCatBtns();
+
   await fetchListings(currentPage);
 
   document.getElementById('load-btn')?.addEventListener('click', () => {
@@ -55,6 +68,19 @@ function displayIndex() {
   app.classList.add('mx-auto');
   app.innerHTML = `
         <div id="carousel-container" class="carousel-container"></div>
+        <div class="index-search-bar-container mx-auto">
+          <form class="search-form" role="search">
+            <label for="index-search-input" class="visually-hidden">Search listings</label>
+            <div class="index-search-bar">
+              <span class="search-icon" aria-hidden="true">${searchSvg}</span>
+              <input id="index-search-input" class="search-input index-search-input" type="search" name="index-search-input" placeholder="Search for anything...">
+            </div>
+            <button class="btn btn-primary" type="submit">SEARCH</button>
+          </form>
+        </div>
+        <div id="index-cat-btns" class="index-cat-btns">
+
+        </div>
         <div class="index-title-container mx-auto p-2 mb-4">
             <h1>ALL LISTINGS</h1>
         </div>
@@ -69,6 +95,30 @@ function displayIndex() {
             <img src="${howDoesSvgMobile}" alt="Illustrations of information about auction process" fetchpriority="high">
         </div>
     `;
+}
+
+function renderIndexCatBtns(): void {
+  const container = document.getElementById('index-cat-btns') as HTMLElement;
+
+  for (let i = 0; i < categories.length; i++) {
+    const category = categories[i];
+
+    const btn = document.createElement('button');
+    btn.classList.add('index-cat-btn');
+    btn.ariaLabel = `View ${category.label} listings`;
+
+    const icon = document.createElement('span');
+    icon.ariaHidden = 'true';
+    icon.innerHTML = category.icon;
+    icon.classList.add('index-cat-icon');
+
+    btn.append(icon);
+    container.appendChild(btn);
+
+    btn.addEventListener('click', () => {
+      navigateTo(`index.html?tag=${category.tag}`);
+    });
+  }
 }
 
 function renderListings(listing: Listing, container: HTMLElement): void {

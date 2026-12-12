@@ -31,7 +31,7 @@ import { navigateTo } from '../utils/navigation';
 import { initSearch } from '../utils/search.ts';
 import defaultAvatar from '../../assets/images/default-avatar.svg';
 
-const categories: Category[] = [
+export const categories: Category[] = [
   { label: 'ALL', tag: '', icon: allSvg },
   {
     label: 'CLOTHING',
