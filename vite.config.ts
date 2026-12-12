@@ -11,6 +11,7 @@ export default defineConfig({
         profile: 'pages/profile/index.html',
         create: 'pages/create-listing/index.html',
         listing: 'pages/listing/index.html',
+        faq: 'pages/faq/index.html',
       },
     },
   },
