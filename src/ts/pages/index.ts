@@ -56,7 +56,7 @@ function displayIndex() {
   app.innerHTML = `
         <div id="carousel-container" class="carousel-container"></div>
         <div class="index-title-container mx-auto p-2 mb-4">
-            <h1>ALL LISTINGS<h1>
+            <h1>ALL LISTINGS</h1>
         </div>
         <div id="index-listings-container" class="mx-auto index-listings-container"></div>
         <div class="d-flex justify-content-center m-4">
