@@ -487,7 +487,7 @@ function openEdit(listing: Listing) {
               </div>
 
               <div class="label-input">
-                  <label class="form-label" for="img-desc">Image description</label>
+                  <label class="form-label" for="image-desc">Image description</label>
                   <textarea id="image-desc" class="form-control bio-input" name="image-desc" rows="5" placeholder="Describe the image" maxlength="120"></textarea>
               </div>
           </div>
