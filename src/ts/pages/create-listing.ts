@@ -36,7 +36,7 @@ function displayCreateListing() {
                 <div class="create-form-left">
                     <div class="label-input">
                         <label class="form-label" for="title">Title</label>
-                        <input id="title" class="form-control" name="title" placeholder="Describe name of item" maxlength="30" required="true">
+                        <input id="title" class="form-control" name="title" placeholder="Describe name of item" maxlength="30" required>
                     </div>
 
                     <div class="label-input">
@@ -47,12 +47,12 @@ function displayCreateListing() {
                     <div class="create-left-right">
                         <div class="label-input">
                             <label class="form-label" for="date">End date</label>
-                            <input id="date" class="form-control" name="date" type="date" required="true">
+                            <input id="date" class="form-control" name="date" type="date" required>
                         </div>
 
                         <div class="label-input">
                             <label class="form-label" for="time">End time</label>
-                            <input id="time" class="form-control" name="time" type="time" required="true">
+                            <input id="time" class="form-control" name="time" type="time" required>
                         </div>
                     </div>
 

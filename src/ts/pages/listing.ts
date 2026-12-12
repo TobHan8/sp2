@@ -188,7 +188,7 @@ function renderListingInfo(listing: Listing) {
     const imgContainer = document.querySelector(
       '.seller-container',
     ) as HTMLElement;
-    imgContainer.hidden = true;
+    imgContainer.remove();
   }
 
   const tags = listing.tags;

@@ -32,22 +32,22 @@ function displayRegister() {
             <form id="register-form" name="register-form" class="reg-log-form d-flex flex-column p-0 gap-2">
                 <div class="label-input">
                   <label class="form-label" for="name">Username</label>
-                  <input id="name" class="form-control" name="name" type="text" placeholder="Select your username" maxlength="20" pattern="[\\w_]+" required="true">
+                  <input id="name" class="form-control" name="name" type="text" placeholder="Select your username" maxlength="20" pattern="[\\w_]+" required>
                 </div>
 
                 <div class="label-input">
                   <label class="form-label" for="email">email @stud.noroff.no</label>
-                  <input id="email" class="form-control" name="email" type="email" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required="true">
+                  <input id="email" class="form-control" name="email" type="email" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required>
                 </div>
 
                 <div class="label-input">
                   <label class="form-label" for="password">Password</label>
-                  <input id="password" class="form-control" name="password" type="password" placeholder="Choose a password" minlength="8" required="true">
+                  <input id="password" class="form-control" name="password" type="password" placeholder="Choose a password" minlength="8" required>
                 </div>
 
                 <div class="label-input">
                   <label class="form-label" for="password2">Confirm password</label>
-                  <input id="password2" class="form-control" name="password2" type="password" placeholder="Repeat password" minlength="8" required="true">
+                  <input id="password2" class="form-control" name="password2" type="password" placeholder="Repeat password" minlength="8" required>
                 </div>
                 <button id="submit-btn" class="btn btn-primary">REGISTER</button>
 

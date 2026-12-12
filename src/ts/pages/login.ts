@@ -34,11 +34,11 @@ export function displayLogin() {
           <form id="login-form" name="login-form" class="reg-log-form d-flex flex-column p-0 gap-2">
             <div class="label-input">
               <label class="form-label" for="email">Email @stud.noroff.no</label>
-              <input id="email" name="email" type="email" class="form-control" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required="true">
+              <input id="email" name="email" type="email" class="form-control" placeholder="example@stud.noroff.no" maxlength="30" pattern="[\\w@.]+" required>
             </div>
             <div class="label-input">
               <label class="form-label" for="password">Password</label>
-              <input id="password" class="form-control" name="password" type="password" placeholder="Enter your password" minlength="8" required="true">
+              <input id="password" class="form-control" name="password" type="password" placeholder="Enter your password" minlength="8" required>
             </div>
               <button id="submit-btn" class="btn btn-primary">LOG IN</button>
 
