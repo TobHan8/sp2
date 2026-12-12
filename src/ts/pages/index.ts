@@ -163,7 +163,7 @@ function renderListings(listing: Listing, container: HTMLElement): void {
   title.classList.add('index-listing-title');
   bottom.appendChild(title);
 
-  const bidBtn = document.createElement('btn');
+  const bidBtn = document.createElement('button');
   bidBtn.ariaLabel = 'Click to bid on this item';
   bidBtn.textContent = 'BID NOW';
   bidBtn.classList.add('btn', 'btn-primary-s');

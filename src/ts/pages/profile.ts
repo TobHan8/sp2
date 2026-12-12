@@ -378,7 +378,7 @@ function renderProfileListings(listing: Listing, container: HTMLElement): void {
   title.classList.add('profile-listing-title');
   bottom.appendChild(title);
 
-  const viewBtn = document.createElement('btn');
+  const viewBtn = document.createElement('button');
   viewBtn.ariaLabel = 'View this listing';
   viewBtn.textContent = 'VIEW LISTING';
   viewBtn.classList.add('btn', 'btn-primary-s');

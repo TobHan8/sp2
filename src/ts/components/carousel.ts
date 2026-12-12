@@ -110,7 +110,7 @@ function renderListings(listing: Listing, container: HTMLElement): void {
     countText.innerHTML = countdown(listing.endsAt, 'sec');
   }, 1000);
 
-  const bidBtn = document.createElement('btn');
+  const bidBtn = document.createElement('button');
   bidBtn.ariaLabel = 'Bid on this item';
   bidBtn.textContent = 'BID NOW';
   bidBtn.classList.add('btn', 'btn-primary-s');
