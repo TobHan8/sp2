@@ -328,7 +328,6 @@
   .history-list {
     display: flex;
     flex-direction: column;
-    align-items: left;
     gap: 18px;
     color: $secondary;
   }
@@ -404,7 +403,6 @@
     align-items: center;
     width: 100%;
     max-width: 500px;
-    display: content;
   }
 }
 
