@@ -4,6 +4,7 @@ This is the code repository for the exam in the first semester of year 2 in Fron
 The students are tasked with planning, designing, developing, deploying, testing and documenting a fictional auction house application, with user login, profiles, listing and bidding system.
 The exam period started 09.11.2026 and ends 14.12.2026 (5 weeks full-time). Students only have this time period to work on and complete the project.
 
+- **Live deployed site:** https://tobhan8.github.io/sp2
 - **GitHub projects link:** https://github.com/users/TobHan8/projects/6
 - **Figma links:** [Mobile design project](https://www.figma.com/design/e2wLcL6lIekiEER5QAH8uT/Mobile?node-id=0-1&t=7ISfTNcZnJfHrQ5h-1), [Desktop design project](https://www.figma.com/design/SGqklLtzbwlIJObWcNgcp1/Desktop?node-id=0-1&t=mgKq6WLa1lvNZF7v-1), [Mobile prototype](https://www.figma.com/proto/e2wLcL6lIekiEER5QAH8uT/Mobile?node-id=114-802&viewport=999%2C51%2C0.13&t=ueD0MBil6qoO77ki-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=114%3A802&page-id=0%3A1), [Desktop prototype](https://www.figma.com/proto/SGqklLtzbwlIJObWcNgcp1/Desktop?node-id=177-1404&viewport=-1843%2C504%2C0.34&t=YOePR8IFD41vgQCf-1&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=177%3A1404&page-id=0%3A1)
 
