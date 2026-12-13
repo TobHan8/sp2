@@ -186,7 +186,7 @@ async function initCreateListing() {
     }
 
     const urls = formData.getAll('image-url') as string[];
-    const alts = formData.getAll('image-desc') as string[];
+    const alts = formData.getAll('img-desc') as string[];
     const mediaArray: Media[] = [];
 
     for (let i = 0; i < urls.length; i++) {

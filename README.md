@@ -22,9 +22,6 @@ The exam period started 09.11.2026 and ends 14.12.2026 (5 weeks full-time). Stud
 - ESLint
 - Prettier
 - Vite (build tool)
-- Vitest (unit tests)
-- Playwright (e2e tests)
-- Web components (Custom Elements)
 
 ## Getting started
 
@@ -113,24 +110,6 @@ Run Prettier formatting on all project files:
 
 ```bash
 npm run format
-```
-
-Run unit tests with Vitest:
-
-```bash
-npm run test:unit
-```
-
-Install browsers for e2e tests:
-
-```bash
-npx playwright install
-```
-
-Run end to end tests with Playwright in Chromium, Firefox and Webkit (requires browsers to be installed with npx playwright install):
-
-```bash
-npm run test:e2e
 ```
 
 Set up Husky pre-commit hooks (If you ran npm install this has already been set up):
