@@ -30,8 +30,14 @@ import { writeCurrentUser } from '../storage/store.ts';
 function profileMain() {
   window.addEventListener('pageshow', () => {
     if (!state.currentUser) {
-      // Add public version later
-      navigateTo('pages/login/index.html');
+      displayToast(
+        'Attention!',
+        'You must be logged in to view profiles. Taking you to login page...',
+        'info',
+      );
+      setTimeout(() => {
+        navigateTo('pages/login/index.html');
+      }, 2000);
       return;
     }
     const name =
