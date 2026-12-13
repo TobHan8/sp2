@@ -252,6 +252,7 @@ function renderGallery(listing: Listing) {
     'gallery-btns',
     'gallery-btn-left',
   );
+  btnLeft.ariaLabel = 'Previous image';
 
   const btnLeftIcon = document.createElement('span');
   btnLeftIcon.classList.add('gallery-btn-icon');
@@ -265,6 +266,7 @@ function renderGallery(listing: Listing) {
     'gallery-btns',
     'gallery-btn-right',
   );
+  btnRight.ariaLabel = 'Next image';
 
   const btnRightIcon = document.createElement('span');
   btnRightIcon.classList.add('gallery-btn-icon');
