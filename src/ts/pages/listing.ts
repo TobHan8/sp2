@@ -172,6 +172,11 @@ function renderListingInfo(listing: Listing) {
     ownerBtns.hidden = false;
   }
 
+  if (new Date(listing.endsAt).getTime() < Date.now()) {
+    const bidBtn = document.getElementById('bid-btn-1') as HTMLButtonElement;
+    bidBtn.hidden = true;
+  }
+
   if (listing.seller?.name !== state.currentUser?.name) {
     const sellerA = document.querySelector(
       '.seller-img-container',
