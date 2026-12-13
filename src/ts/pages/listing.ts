@@ -517,6 +517,17 @@ function openEdit(listing: Listing) {
 
   const modal = openModal(content);
 
+  for (let i = 1; i < listing.media.length; i++) {
+    addImage();
+    (
+      document.getElementById(`image-url-${imageCount}`) as HTMLInputElement
+    ).value = listing.media[i].url;
+
+    (
+      document.getElementById(`image-desc-${imageCount}`) as HTMLTextAreaElement
+    ).value = listing.media[i].alt ?? '';
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
@@ -620,14 +631,14 @@ function addImage() {
 
   const label2 = document.createElement('label');
   label2.classList.add('form-label');
-  label2.setAttribute('for', `img-desc-${imageCount}`);
+  label2.setAttribute('for', `image-desc-${imageCount}`);
   label2.textContent = 'Image description';
   labelInput2.appendChild(label2);
 
   const input2 = document.createElement('textarea');
   input2.classList.add('form-control', 'bio-input');
-  input2.id = `img-desc-${imageCount}`;
-  input2.setAttribute('name', 'img-desc');
+  input2.id = `image-desc-${imageCount}`;
+  input2.setAttribute('name', 'image-desc');
   input2.setAttribute('rows', '5');
   input2.setAttribute('maxlength', '120');
   input2.setAttribute('placeholder', 'Describe the image');
