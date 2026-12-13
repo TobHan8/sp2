@@ -102,7 +102,7 @@ function renderListings(listing: Listing, container: HTMLElement): void {
   countContainer.appendChild(countIcon);
 
   const countText = document.createElement('span');
-  countText.textContent = listing.endsAt;
+  countText.textContent = countdown(listing.endsAt, 'sec');
   countText.classList.add('carousel-count-text');
   countContainer.appendChild(countText);
 
