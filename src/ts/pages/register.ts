@@ -53,7 +53,7 @@ function displayRegister() {
 
             </form>
 
-            <a href="../login/index.html" class="reg-log-link d-flex justify-content-center text-center p-2">
+            <a href="../login/index.html" class="reg-log-link d-flex justify-content-center text-center m-2">
                 <span>Already have an account? <br> Click here to log in</span>
             </a>
 

@@ -44,7 +44,7 @@ export function displayLogin() {
 
           </form>
 
-          <a id="register-link" href="../register/index.html" class="reg-log-link d-flex justify-content-center text-center p-2">
+          <a id="register-link" href="../register/index.html" class="reg-log-link d-flex justify-content-center text-center m-2">
               <span>Don't have an account? <br> Click here to register</span>
           </a>
 
