@@ -249,12 +249,13 @@
 }
 
 .load-btn-container {
-  height: 110px;
+  height: 70px;
+  width: 181px;
 }
 
 .how-does-container {
-  width: 1000px;
-  height: 500px;
+  max-width: 1000px;
+  width: 100%;
 }
 
 .how-does-container-mobile {
@@ -264,8 +265,8 @@
 .how-does-container img {
   display: block;
   width: 100%;
-  height: 100%;
-  object-fit: contain;
+  height: auto;
+  aspect-ratio: 1200 / 426;
 }
 
 @media (max-width: 1200px) {
@@ -282,21 +283,15 @@
 
   .how-does-container-mobile {
     display: block;
-    width: 400px;
-    height: 1648px;
+    max-width: 400px;
+    width: 100%;
+    margin-top: 60px;
   }
 
   .how-does-container-mobile img {
     display: block;
+    aspect-ratio: 320 / 1566;
+    height: auto;
     width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-}
-
-@media (max-width: 420px) {
-  .how-does-container-mobile {
-    width: 320px;
-    height: 1400px;
   }
 }

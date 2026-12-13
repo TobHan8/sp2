@@ -11,7 +11,7 @@ function displayFaq() {
         <div class="how-does-container mx-auto">
             <img src="${howDoesSvg}" alt="Illustrations of information about auction process" fetchpriority="high">
         </div>
-        <div class="how-does-container-mobile mx-auto p-4">
+        <div class="how-does-container-mobile mx-auto">
             <img src="${howDoesSvgMobile}" alt="Illustrations of information about auction process" fetchpriority="high">
         </div>
 

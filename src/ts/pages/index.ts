@@ -85,14 +85,14 @@ function displayIndex() {
             <h1>ALL LISTINGS</h1>
         </div>
         <div id="index-listings-container" class="mx-auto index-listings-container"></div>
-        <div class="load-btn-container d-flex justify-content-center align-items-center m-4 mt-5">
+        <div class="load-btn-container d-flex justify-content-center align-items-center m-4 mt-5 mx-auto">
             <button id="load-btn" class="btn btn-primary-l">LOAD MORE</button>
         </div>
         <div class="how-does-container mx-auto">
-            <img src="${howDoesSvg}" alt="Illustrations of information about auction process" fetchpriority="high">
+            <img src="${howDoesSvg}" alt="Illustrations of information about auction process">
         </div>
-        <div class="how-does-container-mobile mx-auto p-4">
-            <img src="${howDoesSvgMobile}" alt="Illustrations of information about auction process" fetchpriority="high">
+        <div class="how-does-container-mobile mx-auto">
+            <img src="${howDoesSvgMobile}" alt="Illustrations of information about auction process">
         </div>
     `;
 }
