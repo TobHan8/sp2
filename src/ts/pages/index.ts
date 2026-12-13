@@ -85,8 +85,8 @@ function displayIndex() {
             <h1>ALL LISTINGS</h1>
         </div>
         <div id="index-listings-container" class="mx-auto index-listings-container"></div>
-        <div class="d-flex justify-content-center m-4">
-            <button id="load-btn" class="btn btn-primary-l mt-4">LOAD MORE</button>
+        <div class="load-btn-container d-flex justify-content-center align-items-center m-4 mt-5">
+            <button id="load-btn" class="btn btn-primary-l">LOAD MORE</button>
         </div>
         <div class="how-does-container mx-auto">
             <img src="${howDoesSvg}" alt="Illustrations of information about auction process" fetchpriority="high">
